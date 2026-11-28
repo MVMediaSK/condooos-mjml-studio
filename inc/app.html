@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>condooOS | MJML Studio</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --ground:#f7f9fc; --panel:#ffffff; --panel-2:#f5f8fc; --line:#e5eaf0; --line-2:#d5dde8;
+  --ink:#152233; --ink-2:#4b5869; --ink-3:#697484;
+  --blue:#2a4dd1; --sky:#4ba2e3; --teal:#55b5a6; --mint:#68d2bf;
+  --brand:#2a4dd1; --brand-ink:#ffffff; --brand-soft:#eef2fd; --brand-deep:#2241b5; --brand-muted:#aab9ee;
+  --gradient:linear-gradient(110deg,#2a4dd1 5%,#4ba2e3 50%,#55b5a6 90%);
+  --ok:#1f8f7d; --ok-soft:#e5f6f2; --warn:#b26a00; --warn-soft:#fdf3e1; --bad:#c62f45; --bad-soft:#fdeaed;
+  --code-bg:#ffffff; --logo-ink:#152233;
+  --shadow:0 1px 2px rgba(21,34,51,.03),0 18px 40px -24px rgba(21,34,51,.16);
+  --btn-shadow:0 10px 24px -8px rgba(42,77,209,.45);
+  --sans:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0a1220; --panel:#101b2e; --panel-2:#0c1526; --line:#1f2d45; --line-2:#2c3d5a;
+    --ink:#eaf0f8; --ink-2:#b3bfd0; --ink-3:#8593a8;
+    --brand:#5b7ff0; --brand-ink:#ffffff; --brand-soft:#16244a; --brand-deep:#7593f5; --brand-muted:#34457a;
+    --gradient:linear-gradient(110deg,#6b8cf5 5%,#6bb8ee 50%,#68d2bf 90%);
+    --ok:#68d2bf; --ok-soft:#10302c; --warn:#f2b35a; --warn-soft:#2e2312; --bad:#ff7a8c; --bad-soft:#35161f;
+    --code-bg:#0c1526; --logo-ink:#eaf0f8;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -24px rgba(0,0,0,.7);
+    --btn-shadow:0 10px 24px -8px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0a1220; --panel:#101b2e; --panel-2:#0c1526; --line:#1f2d45; --line-2:#2c3d5a;
+  --ink:#eaf0f8; --ink-2:#b3bfd0; --ink-3:#8593a8;
+  --brand:#5b7ff0; --brand-ink:#ffffff; --brand-soft:#16244a; --brand-deep:#7593f5; --brand-muted:#34457a;
+  --gradient:linear-gradient(110deg,#6b8cf5 5%,#6bb8ee 50%,#68d2bf 90%);
+  --ok:#68d2bf; --ok-soft:#10302c; --warn:#f2b35a; --warn-soft:#2e2312; --bad:#ff7a8c; --bad-soft:#35161f;
+  --code-bg:#0c1526; --logo-ink:#eaf0f8;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -24px rgba(0,0,0,.7);
+  --btn-shadow:0 10px 24px -8px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--ground)}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;padding:0 20px;min-height:100%}
+.wrap{max-width:1320px;margin:0 auto;padding-block:18px 48px;display:flex;flex-direction:column;gap:24px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* Kopfzeile */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{height:42px;width:auto;display:block;color:var(--logo-ink)}
+.chip{font:700 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--brand);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px}
+.spark{width:12px;height:12px;flex:none}
+.intro{display:flex;flex-direction:column;gap:6px;padding-top:6px}
+.intro h1{margin:0;font-weight:500;font-size:clamp(26px,3.2vw,36px);line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+.grad{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{margin:0;color:var(--ink-3);max-width:62ch;font-size:15.5px}
+
+/* Layout */
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:28px;min-width:0;display:flex;flex-direction:column;gap:14px}
+@media (max-width:560px){.card{padding:20px;border-radius:20px}}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+
+/* Modus-Umschalter */
+.seg{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--ink-3);font:500 13.5px var(--sans);padding:7px 14px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(21,34,51,.12)}
+.seg button:disabled{cursor:not-allowed}
+
+/* Eingabefelder */
+textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line-2);border-radius:14px;background:var(--code-bg);color:var(--ink);font:400 13px/1.7 var(--mono);padding:16px 18px;tab-size:2;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow-x:hidden;overflow-y:auto}
+textarea::placeholder{color:var(--ink-3)}
+textarea:focus-visible{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+#input{height:clamp(280px,40vh,460px)}
+#output{height:clamp(460px,66vh,820px);border-style:solid}
+.field-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-3)}
+.field-meta .count{font-variant-numeric:tabular-nums}
+.link-btn{border:0;background:none;color:var(--ink-3);font:500 13.5px var(--sans);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:var(--brand)}
+.hint input{width:100%;border:1px solid var(--line-2);background:var(--code-bg);color:var(--ink);border-radius:12px;padding:12px 14px;font:400 14px var(--sans)}
+.hint input::placeholder{color:var(--ink-3)}
+.hint input:focus-visible{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+
+/* Buttons */
+.run-row{display:flex;gap:10px}
+.btn{border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font:500 14px var(--sans);padding:9px 16px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.primary{flex:1;background:var(--brand);border-color:var(--brand);color:var(--brand-ink);padding:16px 22px;border-radius:14px;box-shadow:var(--btn-shadow);font-size:16px;font-weight:600}
+.btn.primary:hover{background:var(--brand-deep);border-color:var(--brand-deep);color:var(--brand-ink)}
+.btn.primary:disabled{background:var(--brand-muted);border-color:var(--brand-muted);box-shadow:none;cursor:progress;opacity:1}
+.btn.primary kbd{font:400 12px var(--mono);opacity:.75;margin-left:4px}
+.btn.stop{padding:16px 20px;border-radius:14px}
+.btn.small{padding:8px 13px;font-size:13.5px;border-radius:11px}
+
+/* Tabs wie Pillen */
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill-tab{border:1px solid var(--line);background:var(--panel);color:var(--ink-3);font:500 15px var(--sans);padding:10px 18px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.pill-tab svg{width:17px;height:17px}
+.pill-tab:hover{color:var(--ink)}
+.pill-tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);box-shadow:var(--btn-shadow)}
+.mini{display:inline-flex;gap:2px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:2px}
+.mini button{border:0;background:transparent;color:var(--ink-3);font:500 13px var(--sans);padding:6px 12px;border-radius:8px;cursor:pointer}
+.mini button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(21,34,51,.12)}
+.out-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Leer-Zustand */
+.empty{height:clamp(460px,66vh,820px);border:1.5px dashed var(--line-2);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px}
+.empty-icon{width:84px;height:84px;border-radius:24px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:10px}
+.empty-icon svg{width:34px;height:34px}
+.empty h3{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.03em}
+.empty p{margin:0;color:var(--ink-3);max-width:40ch}
+
+/* Vorschau */
+.preview{height:clamp(460px,66vh,820px);background:var(--panel-2);border:1px solid var(--line);border-radius:16px;overflow:auto;display:flex;justify-content:center;padding:18px}
+.preview iframe{border:0;background:#fff;width:100%;max-width:660px;height:100%;min-height:400px;border-radius:12px;box-shadow:var(--shadow);transition:max-width .25s}
+.preview[data-device="mobile"] iframe{max-width:375px}
+.preview-note{font-size:13px;color:var(--ink-3);margin:0}
+
+/* Prüfergebnis */
+.status{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line-2);flex:none;margin-top:6px}
+.status[data-state="busy"] .dot{background:var(--sky);animation:pulse 1.1s ease-in-out infinite}
+.status[data-state="ok"] .dot{background:var(--teal)}
+.status[data-state="warn"] .dot{background:var(--warn)}
+.status[data-state="bad"] .dot{background:var(--bad)}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.status .dot{animation:none!important}}
+.checks{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.checks:empty{display:none}
+.badge{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.errlist{margin:0;padding-left:18px;color:var(--ink-2);font:12px/1.55 var(--mono);max-height:160px;overflow:auto;overflow-wrap:anywhere}
+.notice{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:14px}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px;color:var(--ink-3)}
+.rules li{display:flex;gap:9px;align-items:flex-start}
+.rules li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gradient);flex:none;margin-top:8px}
+
+/* App-Umschalter */
+.appswitch{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--shadow)}
+.appswitch button{border:0;background:transparent;color:var(--ink-3);font:600 14px var(--sans);padding:9px 18px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.appswitch button svg{width:16px;height:16px}
+.appswitch button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);box-shadow:var(--btn-shadow)}
+body.is-builder .wrap{max-width:1500px}
+
+/* Builder-Werkzeugleiste */
+.b-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:10px 12px}
+.b-bar .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.icon-btn{width:38px;height:38px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:11px;display:inline-grid;place-items:center;cursor:pointer}
+.icon-btn:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.icon-btn:disabled{opacity:.4;cursor:not-allowed}
+.icon-btn svg{width:17px;height:17px}
+.b-title{border:1px solid transparent;background:transparent;color:var(--ink);font:600 15px var(--sans);padding:8px 10px;border-radius:10px;min-width:0;width:240px}
+.b-title:hover{border-color:var(--line)}
+.b-title:focus-visible{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.btn.brand{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);box-shadow:var(--btn-shadow)}
+.btn.brand:hover{background:var(--brand-deep);border-color:var(--brand-deep);color:var(--brand-ink)}
+
+/* Builder-Raster */
+.b-grid{display:grid;grid-template-columns:264px minmax(0,1fr) 312px;gap:18px;align-items:start}
+@media (max-width:1180px){.b-grid{grid-template-columns:240px minmax(0,1fr);grid-template-areas:"side stage" "side props"}.b-side{grid-area:side;align-self:start}.b-stage{grid-area:stage}.b-props{grid-area:props}}
+@media (max-width:760px){.b-grid{grid-template-columns:1fr;grid-template-areas:"side" "stage" "props"}}
+.b-side,.b-props{padding:18px;gap:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:1180px){.b-props{position:static;max-height:none}}
+@media (max-width:760px){.b-side{position:static;max-height:none}}
+.b-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.b-tabs button{border:0;background:transparent;color:var(--ink-3);font:500 13px var(--sans);padding:7px 4px;border-radius:9px;cursor:pointer}
+.b-tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(21,34,51,.12)}
+.lib{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lib-item{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:grab;color:var(--ink-2);font:500 12.5px var(--sans);text-align:center;user-select:none}
+.lib-item:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.lib-item:active{cursor:grabbing}
+.lib-item svg{width:30px;height:24px}
+.side-hint{font-size:12.5px;color:var(--ink-3);margin:0}
+.tpl{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.tpl:hover{border-color:var(--brand);background:var(--brand-soft)}
+.tpl-thumb{width:46px;height:58px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);flex:none;display:flex;flex-direction:column;gap:3px;padding:6px 5px}
+.tpl-thumb i{display:block;height:4px;border-radius:2px;background:var(--line-2)}
+.tpl-thumb i.img{height:14px;background:var(--brand-soft)}
+.tpl-thumb i.btn{height:6px;width:60%;margin:2px auto 0;background:var(--brand)}
+.tpl b{display:block;font-size:14px;font-weight:600}
+.tpl span{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.35}
+.tpl-list{display:flex;flex-direction:column;gap:8px}
+
+/* Formularfelder im Builder */
+.f{display:flex;flex-direction:column;gap:5px}
+.f > label,.f-label{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.02em}
+.f input[type=text],.f input[type=url],.f input[type=number],.f select,.f textarea{width:100%;border:1px solid var(--line-2);background:var(--code-bg);color:var(--ink);border-radius:10px;padding:9px 11px;font:400 13.5px var(--sans)}
+.f textarea{font-family:var(--sans);white-space:pre-wrap;resize:vertical;min-height:70px}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.color-f{display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:10px;padding:4px 8px 4px 4px;background:var(--code-bg)}
+.color-f input[type=color]{width:30px;height:28px;border:0;padding:0;background:none;cursor:pointer;border-radius:7px}
+.color-f input[type=text]{border:0;padding:4px 0;background:transparent;font:400 12.5px var(--mono);width:100%;min-width:0;color:var(--ink)}
+.color-f input[type=text]:focus-visible{outline:none;box-shadow:none}
+.f input[type=range]{width:100%;accent-color:var(--brand)}
+.range-val{font:400 12px var(--mono);color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--panel);color:var(--ink-2);font:500 12.5px var(--sans);padding:6px 11px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.seg3{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg3 button{border:0;background:transparent;color:var(--ink-3);font:500 12.5px var(--sans);padding:6px;border-radius:7px;cursor:pointer}
+.seg3 button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(21,34,51,.12)}
+.fmt{display:flex;gap:6px;flex-wrap:wrap}
+.fmt button{min-width:34px;height:32px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;cursor:pointer;font:600 13px var(--sans);padding:0 9px}
+.fmt button:hover{border-color:var(--brand);color:var(--brand)}
+.props-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.props-head h2{font-size:16px}
+.props-type{font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:4px 9px;border-radius:999px}
+.props-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.props-actions .icon-btn{width:100%}
+.props-actions .icon-btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.props-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 8px;color:var(--ink-3);font-size:13.5px}
+.props-empty .empty-icon{width:60px;height:60px;border-radius:18px;margin:0}
+.props-empty .empty-icon svg{width:26px;height:26px}
+.props-sep{height:1px;background:var(--line);margin:2px 0}
+.note{font-size:12px;color:var(--ink-3);margin:0;line-height:1.45}
+
+/* Bühne mit E-Mail */
+.b-stage{background:var(--panel-2);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:auto;min-height:620px;max-height:calc(100vh - 24px);position:sticky;top:12px}
+@media (max-width:1180px){.b-stage{position:static;max-height:none}}
+.e-root{min-height:100%;padding:28px 16px 60px;transition:background .2s}
+.e-mail{margin:0 auto;max-width:100%;transition:width .25s;position:relative}
+.e-block{position:relative;cursor:pointer;outline:1px dashed transparent;outline-offset:-1px}
+.e-block:hover{outline-color:rgba(42,77,209,.45)}
+.e-block.sel{outline:2px solid #2a4dd1;outline-offset:-2px;z-index:2}
+.e-block [contenteditable]{outline:none;cursor:text;min-height:1em}
+.e-block [contenteditable]:empty::before{content:attr(data-ph);opacity:.45}
+.e-block a{text-decoration:underline}
+.e-tools{position:absolute;top:-15px;right:10px;display:none;gap:3px;background:#2a4dd1;border-radius:9px;padding:3px;box-shadow:0 6px 16px -6px rgba(42,77,209,.6);z-index:3}
+.e-block.sel .e-tools{display:flex}
+.e-tools button,.e-tools span{width:26px;height:24px;border:0;background:transparent;color:#fff;border-radius:6px;display:grid;place-items:center;cursor:pointer}
+.e-tools span{cursor:grab}
+.e-tools button:hover,.e-tools span:hover{background:rgba(255,255,255,.18)}
+.e-tools svg{width:14px;height:14px}
+.e-label{position:absolute;top:-15px;left:10px;display:none;font:700 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;background:#2a4dd1;color:#fff;padding:5px 8px;border-radius:7px;z-index:3}
+.e-block.sel .e-label{display:block}
+.e-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:repeating-linear-gradient(135deg,#eef2fb 0 10px,#e6ecf8 10px 20px);color:#5a6b8c;font:500 12.5px/1.35 -apple-system,Segoe UI,Roboto,Arial,sans-serif;text-align:center;padding:12px;width:100%;overflow:hidden}
+.e-ph svg{width:26px;height:26px;opacity:.7}
+.e-ph small{font-size:11px;opacity:.75;word-break:break-all;max-width:90%}
+.e-btn{display:inline-block;text-decoration:none!important;white-space:nowrap}
+.e-cols{display:flex;gap:24px;align-items:center}
+.e-cols > div{flex:1;min-width:0}
+.e-mail.mobile .e-cols{flex-direction:column;align-items:stretch;gap:16px}
+.e-drop{height:4px;border-radius:2px;background:#2a4dd1;box-shadow:0 0 0 3px rgba(42,77,209,.18);position:absolute;left:0;right:0;z-index:4;pointer-events:none;display:none}
+.e-empty{border:2px dashed #c9d3e6;border-radius:20px;padding:56px 24px;text-align:center;color:#697484;font:500 15px/1.5 var(--sans);background:rgba(255,255,255,.6)}
+.e-empty b{display:block;color:#152233;font-size:19px;margin-bottom:4px}
+.e-mail.drag-over .e-empty{border-color:#2a4dd1;background:#eef2fd}
+
+/* Code-Dialog */
+.modal{position:fixed;inset:0;background:rgba(10,18,32,.45);display:grid;place-items:center;padding:20px;z-index:50}
+.modal-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);width:min(980px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;gap:14px;padding:22px}
+.modal-card .card-head h2{font-size:18px}
+.modal-body{min-height:0;flex:1;display:flex;flex-direction:column}
+.modal-body textarea{height:min(60vh,620px)}
+.modal-body .preview{height:min(60vh,620px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#152233;color:#fff;font:500 14px var(--sans);padding:11px 16px;border-radius:12px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);z-index:60;display:flex;gap:12px;align-items:center}
+.toast button{border:0;background:rgba(255,255,255,.14);color:#fff;font:600 13px var(--sans);padding:6px 10px;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <svg class="logo" viewBox="0 0 528 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="condooOS – Built for Europe" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;fill:currentColor"><g transform="matrix(1,0,0,1,-1010,-117.841476)"><g transform="matrix(1,0,0,1,-66.481862,3.985536)"><g transform="matrix(2.179776,0,0,2.179776,1005.997703,72.116497)"><path d="M98.42,47C98.42,41.56 102.42,37.57 108.07,37.57C112.71,37.57 116.23,40.26 117.28,44.25L114.81,44.25C113.686,41.561 111.044,39.802 108.13,39.802C104.174,39.802 100.913,43.044 100.89,47C100.934,50.947 104.193,54.17 108.14,54.17C111.04,54.17 113.674,52.429 114.81,49.76L117.28,49.76C116.28,53.76 112.71,56.43 108.07,56.43C102.41,56.41 98.42,52.42 98.42,47Z"/></g><g transform="matrix(2.179776,0,0,2.179776,1005.997703,72.116497)"><path d="M119.45,47C119.45,41.56 123.45,37.57 129.09,37.57C134.73,37.57 138.74,41.57 138.74,47C138.74,52.43 134.74,56.43 129.09,56.43C123.44,56.43 119.45,52.42 119.45,47ZM136.27,47C136.27,43.061 133.029,39.82 129.09,39.82C125.151,39.82 121.91,43.061 121.91,47C121.91,50.939 125.151,54.18 129.09,54.18C133.029,54.18 136.27,50.939 136.27,47Z" style="fill-rule:nonzero;"/></g><g transform="matrix(2.179776,0,0,2.179776,1005.997703,72.116497)"><path d="M141.56,46.58C141.56,40.64 145.11,37.58 150.41,37.58C155.71,37.58 159.25,40.67 159.25,46.58L159.25,55.94L156.82,55.94L156.82,46.58C156.82,42.16 154.29,39.8 150.41,39.8C146.53,39.8 144,42.16 144,46.58L144,55.94L141.57,55.94L141.56,46.58Z" style="fill-rule:nonzero;"/></g><g transform="matrix(2.179776,0,0,2.179776,1005.997703,72.116497)"><path d="M162.08,46.91C162.075,46.789 162.073,46.667 162.073,46.545C162.073,41.608 166.135,37.545 171.073,37.545C171.168,37.545 171.264,37.547 171.36,37.55C174.496,37.394 177.449,39.086 178.9,41.87L178.9,30.19L181.33,30.19L181.33,46.87C181.33,52.64 177.33,56.41 171.76,56.41C166.19,56.41 162.08,52.42 162.08,46.91ZM178.9,47C178.9,43.061 175.659,39.82 171.72,39.82C167.781,39.82 164.54,43.061 164.54,47C164.54,50.939 167.781,54.18 171.72,54.18C175.659,54.18 178.9,50.939 178.9,47Z" style="fill-rule:nonzero;"/></g><g transform="matrix(2.179776,0,0,2.179776,1005.997703,71.343304)"><path d="M206.74,46.38L208.94,43.15C210.224,41.252 212.372,40.112 214.663,40.112C218.454,40.112 221.573,43.232 221.573,47.022C221.573,48.596 221.036,50.123 220.05,51.35C221.717,50.423 223.21,49.211 224.46,47.77L224.46,47.11C224.454,41.688 219.992,37.23 214.57,37.23C211.341,37.23 208.308,38.812 206.46,41.46L204.91,43.73L206.74,46.38Z" style="fill-rule:nonzero;"/></g><g transform="matrix(2.179776,0,0,2.179776,1005.997703,72.116497)"><path d="M202.13,47.84L200.13,50.71L199.89,51.06C198.616,53.017 196.434,54.201 194.098,54.201C190.308,54.201 187.188,51.082 187.188,47.291C187.188,45.622 187.793,44.008 188.89,42.75C187.183,43.666 185.658,44.886 184.39,46.35L184.39,47.11C184.39,52.535 188.855,57 194.28,57C197.509,57 200.542,55.418 202.39,52.77L203.94,50.5L202.13,47.84Z" style="fill-rule:nonzero;"/></g><g transform="matrix(2.179776,0,0,2.179776,1005.997703,71.729901)"><path d="M216.44,53.77C213.622,54.549 210.601,53.459 208.93,51.06L208.69,50.71L206.22,47.11L204.42,44.47L202.42,41.47C200.575,38.812 197.538,37.223 194.303,37.223C189.452,37.223 185.283,40.796 184.54,45.59C189.32,40.05 193.93,40.22 193.93,40.22L194.3,40.22C196.556,40.219 198.676,41.322 199.97,43.17L202.68,47.17L204.48,49.81L206.48,52.81C208.329,55.452 211.358,57.029 214.583,57.029C219.474,57.029 223.667,53.4 224.37,48.56C222.36,51.109 219.577,52.937 216.44,53.77Z" style="fill-rule:nonzero;"/></g><g transform="matrix(0.537575,0,0,0.537575,851.169809,-250.077949)"><g><g transform="matrix(64.618586,0,0,64.618586,683.076144,899.334485)"><path d="M0.08,-0.034L0.08,-0.639C0.08,-0.649 0.083,-0.657 0.09,-0.663C0.097,-0.67 0.105,-0.673 0.114,-0.673L0.284,-0.673C0.353,-0.673 0.404,-0.657 0.437,-0.626C0.471,-0.595 0.488,-0.551 0.488,-0.495C0.488,-0.463 0.479,-0.434 0.461,-0.409C0.443,-0.384 0.419,-0.367 0.391,-0.359C0.43,-0.349 0.46,-0.33 0.484,-0.303C0.507,-0.275 0.519,-0.238 0.519,-0.192C0.519,-0.133 0.501,-0.086 0.465,-0.052C0.43,-0.017 0.379,-0 0.314,-0L0.114,-0C0.105,-0 0.097,-0.003 0.09,-0.01C0.083,-0.017 0.08,-0.025 0.08,-0.034ZM0.148,-0.062L0.313,-0.062C0.358,-0.062 0.392,-0.073 0.415,-0.096C0.439,-0.119 0.45,-0.151 0.45,-0.192C0.45,-0.233 0.438,-0.264 0.414,-0.287C0.389,-0.309 0.356,-0.321 0.313,-0.321L0.148,-0.321L0.148,-0.062ZM0.148,-0.379L0.283,-0.379C0.327,-0.379 0.36,-0.389 0.384,-0.41C0.407,-0.431 0.419,-0.459 0.419,-0.495C0.419,-0.532 0.408,-0.56 0.385,-0.581C0.362,-0.601 0.328,-0.611 0.283,-0.611L0.148,-0.611L0.148,-0.379Z" style="fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,719.29789,899.334485)"><path d="M0.08,-0.205L0.08,-0.647C0.08,-0.656 0.083,-0.664 0.09,-0.671C0.096,-0.678 0.104,-0.681 0.114,-0.681C0.123,-0.681 0.131,-0.678 0.138,-0.671C0.145,-0.664 0.148,-0.656 0.148,-0.647L0.148,-0.205C0.148,-0.188 0.149,-0.172 0.152,-0.158C0.154,-0.144 0.16,-0.13 0.167,-0.116C0.174,-0.103 0.184,-0.091 0.196,-0.082C0.208,-0.072 0.224,-0.064 0.245,-0.059C0.265,-0.053 0.288,-0.05 0.315,-0.05C0.342,-0.05 0.365,-0.053 0.385,-0.059C0.405,-0.064 0.421,-0.072 0.433,-0.082C0.445,-0.091 0.454,-0.103 0.462,-0.116C0.469,-0.13 0.474,-0.144 0.477,-0.158C0.48,-0.172 0.481,-0.188 0.481,-0.205L0.481,-0.647C0.481,-0.656 0.484,-0.664 0.491,-0.671C0.498,-0.678 0.506,-0.681 0.515,-0.681C0.525,-0.681 0.533,-0.678 0.539,-0.671C0.546,-0.664 0.549,-0.656 0.549,-0.647L0.549,-0.205C0.549,-0.059 0.471,0.014 0.315,0.014C0.278,0.014 0.246,0.01 0.218,0.002C0.19,-0.007 0.168,-0.017 0.151,-0.031C0.134,-0.045 0.12,-0.061 0.109,-0.081C0.098,-0.1 0.09,-0.12 0.086,-0.14C0.082,-0.16 0.08,-0.182 0.08,-0.205Z" style="fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,759.58985,899.334485)"><path d="M0.08,-0.026L0.08,-0.647C0.08,-0.656 0.083,-0.664 0.09,-0.671C0.096,-0.678 0.104,-0.681 0.114,-0.681C0.123,-0.681 0.131,-0.678 0.138,-0.671C0.145,-0.664 0.148,-0.656 0.148,-0.647L0.148,-0.026C0.148,-0.017 0.145,-0.009 0.138,-0.002C0.131,0.004 0.123,0.008 0.114,0.008C0.104,0.008 0.096,0.004 0.09,-0.002C0.083,-0.009 0.08,-0.017 0.08,-0.026Z" style="fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,774.293103,899.334485)"><path d="M0.08,-0.034L0.08,-0.647C0.08,-0.656 0.083,-0.664 0.09,-0.671C0.096,-0.678 0.104,-0.681 0.114,-0.681C0.123,-0.681 0.131,-0.678 0.138,-0.671C0.145,-0.664 0.148,-0.656 0.148,-0.647L0.148,-0.064L0.422,-0.064C0.431,-0.064 0.439,-0.061 0.445,-0.055C0.451,-0.049 0.454,-0.041 0.454,-0.032C0.454,-0.023 0.451,-0.015 0.445,-0.009C0.439,-0.003 0.431,-0 0.422,-0L0.114,-0C0.104,-0 0.096,-0.003 0.09,-0.01C0.083,-0.017 0.08,-0.025 0.08,-0.034Z" style="fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,796.442637,899.334485)"><path d="M0.033,-0.618C0.027,-0.624 0.024,-0.632 0.024,-0.641C0.024,-0.65 0.027,-0.658 0.033,-0.664C0.039,-0.67 0.047,-0.673 0.056,-0.673L0.481,-0.673C0.49,-0.673 0.498,-0.67 0.504,-0.664C0.51,-0.658 0.513,-0.65 0.513,-0.641C0.513,-0.632 0.51,-0.624 0.504,-0.618C0.498,-0.612 0.49,-0.609 0.481,-0.609L0.303,-0.609L0.303,-0.026C0.303,-0.016 0.3,-0.008 0.293,-0.002C0.287,0.005 0.278,0.008 0.269,0.008C0.26,0.008 0.252,0.005 0.245,-0.002C0.238,-0.008 0.235,-0.016 0.235,-0.026L0.235,-0.609L0.056,-0.609C0.047,-0.609 0.039,-0.612 0.033,-0.618Z" style="fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,846.547283,899.334485)"><path d="M0.08,-0.026L0.08,-0.639C0.08,-0.649 0.083,-0.657 0.09,-0.663C0.096,-0.67 0.104,-0.673 0.114,-0.673L0.435,-0.673C0.444,-0.673 0.451,-0.67 0.457,-0.664C0.463,-0.658 0.466,-0.651 0.466,-0.642C0.466,-0.634 0.463,-0.626 0.457,-0.62C0.451,-0.614 0.444,-0.611 0.435,-0.611L0.148,-0.611L0.148,-0.362L0.368,-0.362C0.377,-0.362 0.384,-0.359 0.39,-0.353C0.396,-0.347 0.399,-0.34 0.399,-0.331C0.399,-0.323 0.396,-0.315 0.39,-0.309C0.384,-0.303 0.377,-0.3 0.368,-0.3L0.148,-0.3L0.148,-0.026C0.148,-0.016 0.145,-0.008 0.138,-0.002C0.131,0.005 0.123,0.008 0.114,0.008C0.104,0.008 0.096,0.005 0.09,-0.002C0.083,-0.008 0.08,-0.016 0.08,-0.026Z" style="fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,879.361409,899.334485)"><path d="M0.044,-0.336C0.044,-0.452 0.071,-0.54 0.126,-0.599C0.18,-0.658 0.257,-0.687 0.356,-0.687C0.455,-0.687 0.532,-0.658 0.586,-0.599C0.641,-0.54 0.668,-0.452 0.668,-0.336C0.668,-0.221 0.641,-0.134 0.586,-0.074C0.532,-0.015 0.455,0.014 0.356,0.014C0.257,0.014 0.18,-0.015 0.126,-0.074C0.071,-0.134 0.044,-0.221 0.044,-0.336ZM0.114,-0.336C0.114,-0.24 0.135,-0.168 0.177,-0.12C0.218,-0.072 0.278,-0.048 0.356,-0.048C0.434,-0.048 0.494,-0.072 0.535,-0.12C0.577,-0.168 0.598,-0.24 0.598,-0.336C0.598,-0.432 0.577,-0.505 0.535,-0.553C0.494,-0.601 0.434,-0.625 0.356,-0.625C0.278,-0.625 0.218,-0.601 0.177,-0.553C0.135,-0.505 0.114,-0.432 0.114,-0.336Z" style="fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,925.364289,899.334485)"><path d="M0.08,-0.026L0.08,-0.639C0.08,-0.649 0.083,-0.657 0.09,-0.663C0.096,-0.67 0.104,-0.673 0.114,-0.673L0.313,-0.673C0.368,-0.673 0.414,-0.655 0.45,-0.618C0.486,-0.581 0.504,-0.536 0.504,-0.482C0.504,-0.43 0.487,-0.385 0.454,-0.349C0.421,-0.313 0.378,-0.293 0.325,-0.291L0.508,-0.047C0.513,-0.041 0.515,-0.034 0.515,-0.026C0.515,-0.016 0.512,-0.008 0.505,-0.002C0.498,0.005 0.49,0.008 0.481,0.008C0.468,0.008 0.459,0.003 0.452,-0.008L0.249,-0.291L0.148,-0.291L0.148,-0.026C0.148,-0.016 0.145,-0.008 0.138,-0.002C0.131,0.005 0.123,0.008 0.114,0.008C0.104,0.008 0.096,0.005 0.09,-0.002C0.083,-0.008 0.08,-0.016 0.08,-0.026ZM0.148,-0.353L0.315,-0.353C0.349,-0.353 0.378,-0.365 0.401,-0.39C0.424,-0.415 0.435,-0.446 0.435,-0.482C0.435,-0.519 0.424,-0.55 0.4,-0.574C0.377,-0.599 0.348,-0.611 0.312,-0.611L0.148,-0.611L0.148,-0.353Z" style="fill-rule:nonzero;"/></g></g><g><g transform="matrix(64.618586,0,0,64.618586,976.005319,899.334485)"><path d="M0.08,-0.034L0.08,-0.639C0.08,-0.649 0.083,-0.657 0.09,-0.663C0.096,-0.67 0.104,-0.673 0.114,-0.673L0.435,-0.673C0.444,-0.673 0.451,-0.67 0.457,-0.664C0.463,-0.658 0.466,-0.651 0.466,-0.642C0.466,-0.634 0.463,-0.626 0.457,-0.62C0.451,-0.614 0.444,-0.611 0.435,-0.611L0.148,-0.611L0.148,-0.37L0.368,-0.37C0.377,-0.37 0.384,-0.367 0.39,-0.361C0.396,-0.355 0.399,-0.347 0.399,-0.339C0.399,-0.33 0.396,-0.323 0.39,-0.317C0.384,-0.311 0.377,-0.308 0.368,-0.308L0.148,-0.308L0.148,-0.062L0.446,-0.062C0.454,-0.062 0.462,-0.059 0.468,-0.053C0.474,-0.047 0.477,-0.039 0.477,-0.031C0.477,-0.022 0.474,-0.015 0.468,-0.009C0.462,-0.003 0.454,-0 0.446,-0L0.114,-0C0.104,-0 0.096,-0.003 0.09,-0.01C0.083,-0.017 0.08,-0.025 0.08,-0.034Z" style="fill:rgb(44,212,191);fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,1009.450485,899.334485)"><path d="M0.08,-0.205L0.08,-0.647C0.08,-0.656 0.083,-0.664 0.09,-0.671C0.096,-0.678 0.104,-0.681 0.114,-0.681C0.123,-0.681 0.131,-0.678 0.138,-0.671C0.145,-0.664 0.148,-0.656 0.148,-0.647L0.148,-0.205C0.148,-0.188 0.149,-0.172 0.152,-0.158C0.154,-0.144 0.16,-0.13 0.167,-0.116C0.174,-0.103 0.184,-0.091 0.196,-0.082C0.208,-0.072 0.224,-0.064 0.245,-0.059C0.265,-0.053 0.288,-0.05 0.315,-0.05C0.342,-0.05 0.365,-0.053 0.385,-0.059C0.405,-0.064 0.421,-0.072 0.433,-0.082C0.445,-0.091 0.454,-0.103 0.462,-0.116C0.469,-0.13 0.474,-0.144 0.477,-0.158C0.48,-0.172 0.481,-0.188 0.481,-0.205L0.481,-0.647C0.481,-0.656 0.484,-0.664 0.491,-0.671C0.498,-0.678 0.506,-0.681 0.515,-0.681C0.525,-0.681 0.533,-0.678 0.539,-0.671C0.546,-0.664 0.549,-0.656 0.549,-0.647L0.549,-0.205C0.549,-0.059 0.471,0.014 0.315,0.014C0.278,0.014 0.246,0.01 0.218,0.002C0.19,-0.007 0.168,-0.017 0.151,-0.031C0.134,-0.045 0.12,-0.061 0.109,-0.081C0.098,-0.1 0.09,-0.12 0.086,-0.14C0.082,-0.16 0.08,-0.182 0.08,-0.205Z" style="fill:rgb(44,212,191);fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,1049.742445,899.334485)"><path d="M0.08,-0.026L0.08,-0.639C0.08,-0.649 0.083,-0.657 0.09,-0.663C0.096,-0.67 0.104,-0.673 0.114,-0.673L0.313,-0.673C0.368,-0.673 0.414,-0.655 0.45,-0.618C0.486,-0.581 0.504,-0.536 0.504,-0.482C0.504,-0.43 0.487,-0.385 0.454,-0.349C0.421,-0.313 0.378,-0.293 0.325,-0.291L0.508,-0.047C0.513,-0.041 0.515,-0.034 0.515,-0.026C0.515,-0.016 0.512,-0.008 0.505,-0.002C0.498,0.005 0.49,0.008 0.481,0.008C0.468,0.008 0.459,0.003 0.452,-0.008L0.249,-0.291L0.148,-0.291L0.148,-0.026C0.148,-0.016 0.145,-0.008 0.138,-0.002C0.131,0.005 0.123,0.008 0.114,0.008C0.104,0.008 0.096,0.005 0.09,-0.002C0.083,-0.008 0.08,-0.016 0.08,-0.026ZM0.148,-0.353L0.315,-0.353C0.349,-0.353 0.378,-0.365 0.401,-0.39C0.424,-0.415 0.435,-0.446 0.435,-0.482C0.435,-0.519 0.424,-0.55 0.4,-0.574C0.377,-0.599 0.348,-0.611 0.312,-0.611L0.148,-0.611L0.148,-0.353Z" style="fill:rgb(44,212,191);fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,1085.017631,899.334485)"><path d="M0.044,-0.336C0.044,-0.452 0.071,-0.54 0.126,-0.599C0.18,-0.658 0.257,-0.687 0.356,-0.687C0.455,-0.687 0.532,-0.658 0.586,-0.599C0.641,-0.54 0.668,-0.452 0.668,-0.336C0.668,-0.221 0.641,-0.134 0.586,-0.074C0.532,-0.015 0.455,0.014 0.356,0.014C0.257,0.014 0.18,-0.015 0.126,-0.074C0.071,-0.134 0.044,-0.221 0.044,-0.336ZM0.114,-0.336C0.114,-0.24 0.135,-0.168 0.177,-0.12C0.218,-0.072 0.278,-0.048 0.356,-0.048C0.434,-0.048 0.494,-0.072 0.535,-0.12C0.577,-0.168 0.598,-0.24 0.598,-0.336C0.598,-0.432 0.577,-0.505 0.535,-0.553C0.494,-0.601 0.434,-0.625 0.356,-0.625C0.278,-0.625 0.218,-0.601 0.177,-0.553C0.135,-0.505 0.114,-0.432 0.114,-0.336Z" style="fill:rgb(44,212,191);fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,1131.02051,899.334485)"><path d="M0.08,-0.026L0.08,-0.639C0.08,-0.649 0.083,-0.657 0.09,-0.663C0.096,-0.67 0.104,-0.673 0.114,-0.673L0.313,-0.673C0.369,-0.673 0.415,-0.656 0.451,-0.623C0.486,-0.59 0.504,-0.542 0.504,-0.478C0.504,-0.415 0.486,-0.366 0.451,-0.333C0.416,-0.299 0.37,-0.282 0.313,-0.282L0.148,-0.282L0.148,-0.026C0.148,-0.016 0.145,-0.008 0.138,-0.002C0.131,0.005 0.123,0.008 0.114,0.008C0.104,0.008 0.096,0.005 0.09,-0.002C0.083,-0.008 0.08,-0.016 0.08,-0.026ZM0.148,-0.344L0.303,-0.344C0.344,-0.344 0.376,-0.356 0.4,-0.379C0.423,-0.402 0.435,-0.435 0.435,-0.478C0.435,-0.521 0.423,-0.554 0.4,-0.577C0.376,-0.599 0.344,-0.611 0.303,-0.611L0.148,-0.611L0.148,-0.344Z" style="fill:rgb(44,212,191);fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,1166.169487,899.334485)"><path d="M0.08,-0.034L0.08,-0.639C0.08,-0.649 0.083,-0.657 0.09,-0.663C0.096,-0.67 0.104,-0.673 0.114,-0.673L0.435,-0.673C0.444,-0.673 0.451,-0.67 0.457,-0.664C0.463,-0.658 0.466,-0.651 0.466,-0.642C0.466,-0.634 0.463,-0.626 0.457,-0.62C0.451,-0.614 0.444,-0.611 0.435,-0.611L0.148,-0.611L0.148,-0.37L0.368,-0.37C0.377,-0.37 0.384,-0.367 0.39,-0.361C0.396,-0.355 0.399,-0.347 0.399,-0.339C0.399,-0.33 0.396,-0.323 0.39,-0.317C0.384,-0.311 0.377,-0.308 0.368,-0.308L0.148,-0.308L0.148,-0.062L0.446,-0.062C0.454,-0.062 0.462,-0.059 0.468,-0.053C0.474,-0.047 0.477,-0.039 0.477,-0.031C0.477,-0.022 0.474,-0.015 0.468,-0.009C0.462,-0.003 0.454,-0 0.446,-0L0.114,-0C0.104,-0 0.096,-0.003 0.09,-0.01C0.083,-0.017 0.08,-0.025 0.08,-0.034Z" style="fill:rgb(44,212,191);fill-rule:nonzero;"/></g></g></g><g transform="matrix(0.537575,0,0,0.537575,868.180061,-250.077949)"><g transform="matrix(64.618586,0,0,64.618586,1185.66865,899.334485)"><path d="M0.075,0.127L0.075,-0.775C0.075,-0.784 0.078,-0.792 0.085,-0.798C0.091,-0.805 0.099,-0.808 0.108,-0.808C0.117,-0.808 0.125,-0.805 0.131,-0.798C0.138,-0.792 0.141,-0.784 0.141,-0.775L0.141,0.127C0.141,0.136 0.138,0.144 0.131,0.15C0.125,0.157 0.117,0.16 0.108,0.16C0.099,0.16 0.091,0.157 0.085,0.15C0.078,0.144 0.075,0.136 0.075,0.127Z" style="fill:rgb(44,212,191);fill-opacity:0.3;fill-rule:nonzero;"/></g></g><g transform="matrix(1.287988,0,0,1.287988,620.780705,-963.229557)"><g><g transform="matrix(64.618586,0,0,64.618586,683.076144,899.334485)"><path d="M0.034,-0.336C0.034,-0.453 0.061,-0.541 0.116,-0.599C0.17,-0.658 0.249,-0.687 0.351,-0.687C0.454,-0.687 0.532,-0.658 0.586,-0.599C0.641,-0.541 0.668,-0.453 0.668,-0.336C0.668,-0.22 0.641,-0.133 0.586,-0.074C0.532,-0.015 0.453,0.014 0.351,0.014C0.249,0.014 0.17,-0.015 0.116,-0.074C0.061,-0.133 0.034,-0.22 0.034,-0.336ZM0.154,-0.336C0.154,-0.172 0.22,-0.09 0.351,-0.09C0.482,-0.09 0.548,-0.172 0.548,-0.336C0.548,-0.419 0.532,-0.481 0.499,-0.522C0.466,-0.563 0.417,-0.583 0.351,-0.583C0.22,-0.583 0.154,-0.501 0.154,-0.336Z" style="fill:url(#_Linear1);fill-rule:nonzero;"/></g><g transform="matrix(64.618586,0,0,64.618586,728.416431,899.334485)"><path d="M0.029,-0.136C0.029,-0.151 0.034,-0.163 0.045,-0.174C0.055,-0.185 0.068,-0.19 0.082,-0.19C0.097,-0.19 0.111,-0.183 0.126,-0.168C0.177,-0.117 0.231,-0.092 0.29,-0.092C0.38,-0.092 0.425,-0.123 0.425,-0.184C0.425,-0.2 0.421,-0.214 0.412,-0.226C0.404,-0.238 0.393,-0.248 0.379,-0.256C0.365,-0.264 0.348,-0.271 0.33,-0.278C0.312,-0.285 0.293,-0.292 0.272,-0.298C0.252,-0.305 0.232,-0.312 0.212,-0.319C0.192,-0.326 0.173,-0.335 0.155,-0.346C0.137,-0.357 0.12,-0.369 0.106,-0.383C0.092,-0.396 0.081,-0.414 0.073,-0.434C0.064,-0.455 0.06,-0.478 0.06,-0.504C0.06,-0.557 0.08,-0.601 0.118,-0.635C0.157,-0.67 0.215,-0.687 0.29,-0.687C0.34,-0.687 0.385,-0.678 0.426,-0.661C0.466,-0.644 0.497,-0.621 0.517,-0.593C0.524,-0.583 0.527,-0.572 0.527,-0.561C0.527,-0.546 0.522,-0.534 0.511,-0.523C0.5,-0.513 0.488,-0.508 0.473,-0.508C0.46,-0.508 0.446,-0.515 0.43,-0.53C0.414,-0.545 0.393,-0.558 0.368,-0.568C0.344,-0.578 0.317,-0.583 0.29,-0.583C0.251,-0.583 0.223,-0.575 0.204,-0.56C0.185,-0.545 0.176,-0.526 0.176,-0.504C0.176,-0.49 0.18,-0.478 0.188,-0.467C0.197,-0.456 0.208,-0.447 0.222,-0.439C0.236,-0.432 0.252,-0.425 0.271,-0.418C0.289,-0.412 0.308,-0.405 0.328,-0.399C0.348,-0.392 0.368,-0.385 0.389,-0.377C0.409,-0.37 0.428,-0.36 0.446,-0.349C0.465,-0.338 0.481,-0.325 0.495,-0.31C0.509,-0.296 0.52,-0.278 0.529,-0.256C0.537,-0.235 0.541,-0.211 0.541,-0.184C0.541,-0.122 0.52,-0.073 0.477,-0.038C0.434,-0.003 0.371,0.014 0.29,0.014C0.234,0.014 0.183,0.002 0.137,-0.021C0.092,-0.045 0.058,-0.074 0.037,-0.108C0.032,-0.117 0.029,-0.126 0.029,-0.136Z" style="fill:url(#_Linear2);fill-rule:nonzero;"/></g></g></g><g transform="matrix(0.73697,0,0,0.73697,1580.416972,223.398489)"><g transform="matrix(1,0,0,1,-32,-32)"><path d="M32,18C28.74,21.26 24.587,23.483 20.066,24.387L17,25L17.779,29.416C19.163,37.257 24.446,43.853 31.796,46.915L32,47L32.204,46.915C39.554,43.853 44.837,37.257 46.221,29.416L47,25L43.934,24.387C39.413,23.483 35.26,21.26 32,18Z" style="fill:rgb(25,52,191);fill-rule:nonzero;"/><path d="M25.043,42.6C27.004,44.39 29.274,45.864 31.796,46.915L32,47L32.204,46.915C39.554,43.852 44.837,37.257 46.221,29.416L47,25L44.992,24.598C42.363,33.043 34.804,39.801 25.043,42.6Z" style="fill:rgb(20,42,153);fill-rule:nonzero;"/><path d="M35,30C35,28.167 33.356,26.718 31.462,27.047C30.249,27.258 29.259,28.255 29.047,29.467C28.855,30.566 29.27,31.564 30,32.221L30,37C30,38.105 30.895,39 32,39C33.105,39 34,38.105 34,37L34,32.221C34.61,31.672 35,30.885 35,30Z" style="fill:rgb(240,173,28);fill-rule:nonzero;"/><path d="M32,3L33.236,5.304L36,5.674L34,7.467L34.472,10L32,8.804L29.528,10L30,7.467L28,5.674L30.764,5.304L32,3Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M45,6L46.236,8.304L49,8.674L47,10.467L47.472,13L45,11.804L42.528,13L43,10.467L41,8.674L43.764,8.304L45,6Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M55,15L56.236,17.304L59,17.674L57,19.467L57.472,22L55,20.804L52.528,22L53,19.467L51,17.674L53.764,17.304L55,15Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M54,41L55.236,43.304L58,43.674L56,45.467L56.472,48L54,46.804L51.528,48L52,45.467L50,43.674L52.764,43.304L54,41Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M45,51L46.236,53.304L49,53.674L47,55.467L47.472,58L45,56.804L42.528,58L43,55.467L41,53.674L43.764,53.304L45,51Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M32,54L33.236,56.304L36,56.674L34,58.467L34.472,61L32,59.804L29.528,61L30,58.467L28,56.674L30.764,56.304L32,54Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M58,29L59.236,31.304L62,31.674L60,33.467L60.472,36L58,34.804L55.528,36L56,33.467L54,31.674L56.764,31.304L58,29Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M19,6L17.764,8.304L15,8.674L17,10.467L16.528,13L19,11.804L21.472,13L21,10.467L23,8.674L20.236,8.304L19,6Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M9,15L7.764,17.304L5,17.674L7,19.467L6.528,22L9,20.804L11.472,22L11,19.467L13,17.674L10.236,17.304L9,15Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M10,41L8.764,43.304L6,43.674L8,45.467L7.528,48L10,46.804L12.472,48L12,45.467L14,43.674L11.236,43.304L10,41Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M19,51L17.764,53.304L15,53.674L17,55.467L16.528,58L19,56.804L21.472,58L21,55.467L23,53.674L20.236,53.304L19,51Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/><path d="M6,29L4.764,31.304L2,31.674L4,33.467L3.528,36L6,34.804L8.472,36L8,33.467L10,31.674L7.236,31.304L6,29Z" style="fill:rgb(253,207,36);fill-rule:nonzero;"/></g></g><g transform="matrix(0.386597,0,0,0.386597,987.393022,-10.012962)"><g transform="matrix(0.603337,0,0,0.603337,363.64759,472.469039)"><path d="M0,0C2.465,2.204 4.895,4.44 7.324,6.684C9.031,8.206 10.74,9.727 12.449,11.246C16.893,15.251 21.187,19.361 25.324,23.684C25.939,24.315 26.554,24.947 27.188,25.598C27.748,26.204 28.309,26.809 28.887,27.434C29.383,27.965 29.879,28.496 30.391,29.043C31.324,30.684 31.324,30.684 31.048,32.598C30.248,34.902 29.391,35.99 27.672,37.699C27.143,38.228 26.614,38.756 26.068,39.301C25.513,39.84 24.958,40.378 24.387,40.934C23.836,41.488 23.285,42.042 22.717,42.613C18.591,46.684 18.591,46.684 16.324,46.684C15.961,47.556 15.961,47.556 15.59,48.445C14.094,51.09 12.403,52.552 10.074,54.496C6.05,57.961 2.67,61.566 -0.676,65.684C-4.247,64.174 -6.49,62.078 -9.176,59.309C-9.929,58.538 -10.681,57.767 -11.457,56.973C-12.189,56.217 -12.921,55.462 -13.676,54.684C-14.429,53.969 -15.181,53.255 -15.957,52.52C-17.676,50.684 -17.676,50.684 -17.676,48.684C-18.233,48.457 -18.79,48.23 -19.363,47.996C-21.694,46.673 -23.296,45.145 -25.148,43.23C-42.122,26.04 -64.426,15.915 -88.676,15.684C-107.22,15.842 -125.784,21.108 -139.258,34.434C-140.676,35.684 -140.676,35.684 -142.676,35.684L-142.676,37.684L-144.676,37.684C-144.937,38.252 -145.199,38.821 -145.469,39.406C-146.769,41.86 -148.308,43.911 -149.988,46.121C-158.818,58.63 -162.378,74.2 -160.141,89.293C-156.681,108.121 -148.367,123.751 -132.418,134.977C-114.631,146.143 -93.32,149.275 -72.801,145.496C-49.392,140.09 -31.696,126.244 -15.207,109.508C-14.072,108.368 -12.937,107.228 -11.801,106.089C-8.85,103.127 -5.909,100.156 -2.969,97.183C0.027,94.156 3.031,91.138 6.035,88.119C11.309,82.817 16.575,77.507 21.836,72.192C24.326,69.682 26.824,67.182 29.324,64.684C30.559,63.429 31.792,62.172 33.023,60.914C34.353,59.566 35.682,58.219 37.012,56.871C37.688,56.178 38.364,55.485 39.061,54.771C39.708,54.117 40.356,53.463 41.023,52.789C41.61,52.192 42.196,51.596 42.8,50.981C44.324,49.684 44.324,49.684 46.324,49.684C46.579,49.104 46.835,48.524 47.098,47.927C48.45,45.453 49.962,43.788 51.949,41.793C52.656,41.084 53.362,40.375 54.09,39.645C54.827,38.915 55.565,38.185 56.324,37.434C57.062,36.689 57.799,35.943 58.559,35.176C59.265,34.472 59.971,33.768 60.699,33.043C61.67,32.076 61.67,32.076 62.66,31.089C64.324,29.684 64.324,29.684 66.324,29.684C66.654,28.694 66.984,27.704 67.324,26.684C68.996,25.035 68.996,25.035 71.074,23.309C74.314,20.558 77.355,17.729 80.324,14.684C81.49,13.516 82.656,12.349 83.824,11.184C85.775,9.237 87.714,7.283 89.637,5.309C109.376,-13.972 132.365,-26.51 159.262,-32.59C162.218,-33.168 162.218,-33.168 164.324,-34.316C198.546,-38.441 233.654,-32.737 261.449,-11.254C263.426,-9.631 265.386,-7.986 267.324,-6.316C268.263,-5.539 269.201,-4.762 270.168,-3.961C290.625,13.652 304.784,39.666 307.324,66.684C307.444,67.836 307.564,68.988 307.688,70.176C310.512,102.918 300.594,131.586 280.402,157.113C276.438,161.787 272.066,165.812 267.324,169.684C265.903,170.861 265.903,170.861 264.453,172.062C237.75,193.704 204.104,200.061 170.43,196.79C140.007,193.274 113.573,178.968 90.79,158.97C89.494,157.833 88.189,156.707 86.883,155.582C81.123,150.534 75.656,145.179 70.199,139.809C69.427,139.058 68.656,138.308 67.86,137.535C66.787,136.468 66.787,136.468 65.691,135.379C65.043,134.74 64.394,134.1 63.726,133.442C62.324,131.684 62.324,131.684 62.324,128.684C63.762,127.174 63.762,127.174 65.77,125.555C71.379,120.856 76.398,115.626 81.496,110.385C82.221,109.649 82.945,108.914 83.691,108.156C84.342,107.489 84.993,106.821 85.664,106.133C87.324,104.684 87.324,104.684 89.324,104.684C89.569,104.101 89.814,103.518 90.066,102.918C91.529,100.321 93.172,98.844 95.449,96.934C96.174,96.32 96.898,95.706 97.645,95.074C98.199,94.615 98.753,94.156 99.324,93.684C102.991,96.38 105.84,99.304 108.699,102.805C110.79,105.222 113.052,107.436 115.324,109.684C116.08,110.462 116.835,111.241 117.613,112.043C137.852,132.755 161.728,147.912 191.324,148.684C213.055,148.488 231.927,141.288 247.324,125.684C258.643,113.132 264.263,97.043 263.633,80.172C261.973,61.415 254.83,44.979 240.613,32.258C223.024,18.229 201.924,13.093 179.715,14.992C160.564,17.237 144.465,23.71 129.324,35.684C128.397,36.407 127.471,37.13 126.516,37.875C121.244,42.079 116.347,46.473 111.688,51.348C109.791,53.223 107.878,54.933 105.85,56.658C101.021,60.87 96.523,65.386 92.02,69.943C90.518,71.463 89.012,72.979 87.505,74.494C83.228,78.795 78.956,83.103 74.689,87.415C72.064,90.066 69.435,92.712 66.803,95.356C65.803,96.361 64.806,97.369 63.81,98.379C62.427,99.781 61.037,101.177 59.647,102.572C58.858,103.368 58.07,104.164 57.257,104.984C55.324,106.684 55.324,106.684 53.324,106.684L53.324,108.684C51.979,110.006 51.979,110.006 50.043,111.59C46.468,114.63 43.096,117.822 39.793,121.152C39.309,121.64 38.824,122.128 38.325,122.63C36.823,124.146 35.323,125.664 33.824,127.184C28.05,133.036 22.301,138.84 16.045,144.186C13.504,146.398 11.178,148.773 8.824,151.184C-20.035,180.345 -53.007,197.013 -94.426,197.871C-128.831,197.415 -158.924,184.3 -183.008,159.755C-187.468,155.064 -191.319,150.231 -194.676,144.684C-195.329,143.639 -195.983,142.595 -196.656,141.52C-213.168,114.462 -217.323,82.156 -209.926,51.496C-202.503,23.151 -184.996,-0.788 -160.301,-16.566C-108.345,-46.946 -45.086,-39.03 0,0Z" style="fill:url(#_Linear3);fill-rule:nonzero;"/></g><g transform="matrix(0.603337,0,0,0.603337,552.687737,586.432109)"><path d="M0,0C4.448,4.448 3.071,13.654 3.125,19.625C3.099,22.418 3.058,25.208 3,28C2.982,28.954 2.964,29.907 2.946,30.89C2.456,53.864 0.072,74.303 -16,92C-16.63,92.722 -17.261,93.444 -17.91,94.188C-29.215,106.359 -44.677,113.744 -59.027,121.668C-63.776,124.298 -68.441,127.028 -73.062,129.875C-78.511,133.214 -84.096,136.119 -89.831,138.925C-98.061,142.97 -106.013,147.499 -114,152C-118.082,154.294 -122.166,156.585 -126.25,158.875C-127.312,159.471 -128.375,160.067 -129.469,160.682C-137.265,165.049 -145.102,169.336 -152.958,173.592C-159.32,177.051 -165.606,180.628 -171.875,184.25C-178.34,187.978 -184.838,191.516 -191.548,194.78C-198.172,198.025 -204.64,201.549 -211.125,205.062C-214.454,206.856 -217.783,208.649 -221.113,210.441C-222.838,211.372 -224.56,212.307 -226.277,213.25C-242.974,222.418 -261.458,225.998 -280.277,221.797C-300.483,215.883 -318.926,204.194 -337.27,194.133C-343.495,190.722 -349.747,187.36 -356,184C-363.892,179.759 -371.768,175.493 -379.625,171.188C-397.308,161.509 -415.147,152.111 -433,142.75C-448.252,134.743 -463.373,126.487 -478.447,118.15C-480.122,117.223 -481.799,116.3 -483.477,115.376C-505.054,103.404 -523.941,90.588 -531.812,65.875C-532.901,61.241 -533.327,56.664 -533.57,51.922C-533.612,51.143 -533.653,50.364 -533.696,49.561C-534.15,40.168 -534.109,30.777 -534.062,21.375C-534.057,19.578 -534.053,17.781 -534.049,15.984C-534.038,11.656 -534.021,7.328 -534,3C-529.996,4.5 -527.579,6.074 -524.5,9.062C-513.395,19.289 -497.478,31.174 -483,36C-481.529,38.943 -481.843,41.722 -481.75,45C-481.37,51.96 -480.243,57.372 -476,63C-469.029,68.932 -460.691,73.033 -452.625,77.25C-450.15,78.556 -447.677,79.866 -445.203,81.176C-444.592,81.498 -443.981,81.821 -443.352,82.153C-436.801,85.619 -430.323,89.214 -423.866,92.851C-423.113,93.27 -422.361,93.689 -421.586,94.121C-420.937,94.486 -420.288,94.852 -419.619,95.228C-417.998,96.143 -417.998,96.143 -416,96L-416,98C-415.319,98.248 -414.639,98.495 -413.938,98.75C-411.578,99.754 -409.561,100.816 -407.375,102.125C-404.206,104.243 -404.206,104.243 -401,104C-399.993,104.993 -398.995,105.995 -398,107C-396.003,108.177 -393.97,109.293 -391.918,110.371C-391.316,110.689 -390.714,111.008 -390.094,111.336C-388.128,112.374 -386.158,113.406 -384.188,114.438C-381.439,115.887 -378.692,117.34 -375.945,118.793C-375.261,119.154 -374.577,119.515 -373.873,119.887C-368.071,122.952 -362.311,126.088 -356.562,129.25C-348.212,133.834 -339.785,138.257 -331.327,142.639C-325.456,145.69 -319.644,148.824 -313.875,152.062C-307.269,155.763 -300.626,159.388 -293.938,162.938C-293.081,163.398 -292.224,163.859 -291.341,164.334C-283.808,168.304 -276.638,171.222 -268.062,171.812C-266.96,171.901 -265.858,171.99 -264.723,172.082C-256.569,171.902 -249.576,169.775 -242.312,166.188C-241.516,165.803 -240.719,165.418 -239.898,165.022C-231.129,160.709 -222.683,155.817 -214.211,150.953C-209.376,148.188 -204.48,145.671 -199.465,143.246C-196.972,141.986 -194.624,140.595 -192.25,139.125C-188.193,136.634 -184.021,134.469 -179.75,132.375C-172.341,128.733 -165.095,124.831 -157.861,120.856C-149.334,116.171 -140.766,111.564 -132.182,106.984C-125.819,103.573 -119.571,100.02 -113.385,96.296C-111,95 -111,95 -109,95C-108.67,94.34 -108.34,93.68 -108,93C-105.892,91.872 -103.785,90.832 -101.625,89.812C-94.268,86.233 -87.068,82.383 -79.909,78.424C-78.165,77.46 -76.418,76.502 -74.67,75.544C-61.042,68.596 -61.042,68.596 -50.762,57.73C-48.908,51.087 -49.672,43.824 -50,37C-49.371,36.653 -48.743,36.307 -48.095,35.949C-19.658,22.383 -19.658,22.383 0,0Z" style="fill:url(#_Linear4);fill-rule:nonzero;"/></g><g transform="matrix(0.603337,0,0,0.603337,402.833868,321.512036)"><path d="M0,0C0.984,0.222 0.984,0.222 1.988,0.449C12.712,3.145 22.325,8.156 31.75,13.812C32.785,14.425 33.819,15.037 34.885,15.668C37.019,16.932 39.151,18.199 41.281,19.469C44.162,21.186 47.05,22.891 49.941,24.59C62.807,32.154 75.604,39.831 88.395,47.521C92.928,50.246 97.464,52.967 102,55.688C103.621,56.66 105.242,57.633 106.863,58.605C108.005,59.291 108.005,59.291 109.17,59.99C115.418,63.738 115.418,63.738 117.326,64.883C118.563,65.625 119.8,66.367 121.037,67.109C123.899,68.825 126.758,70.544 129.613,72.27C135.822,76.015 142.054,79.717 148.312,83.379C148.939,83.745 149.565,84.112 150.21,84.49C153.366,86.336 156.523,88.18 159.682,90.021C166.593,94.056 173.435,98.183 180.24,102.395C185.212,105.437 190.263,108.339 195.312,111.25C204.16,116.382 212.872,121.627 221.375,127.312C222.084,127.766 222.793,128.22 223.523,128.688C236.18,137.089 244.905,152.178 248.625,166.625C250.982,179.62 250.504,193.1 250.438,206.25C250.432,208.012 250.428,209.775 250.424,211.537C250.413,215.796 250.396,220.054 250.375,224.312C249.715,224.643 249.055,224.972 248.375,225.312C248.024,224.467 247.674,223.621 247.312,222.75C240.507,210.677 225.179,199.871 212.781,194.148C200.008,188.089 200.008,188.089 198.137,182.84C198,179.188 198,179.188 198.223,175.605C198.446,170.786 196.954,168.299 194.375,164.312C193.715,163.982 193.055,163.653 192.375,163.312L192.375,161.312C191.821,161.041 191.266,160.769 190.695,160.49C188.177,159.212 185.717,157.855 183.254,156.477C182.247,155.913 181.24,155.35 180.203,154.77C179.125,154.165 178.048,153.56 176.938,152.938C175.818,152.31 174.699,151.682 173.545,151.035C158.098,142.361 142.743,133.539 127.452,124.592C120.667,120.628 113.848,116.73 107,112.875C91.866,104.355 76.729,95.813 61.875,86.812C54.014,82.054 46.044,77.486 38.077,72.908C32.431,69.662 26.801,66.393 21.208,63.054C-0.17,50.064 -24.625,49.312 -24.625,49.312C-24.625,49.312 -38.892,55.564 -45.688,59.625C-47.238,60.54 -47.238,60.54 -48.82,61.474C-52.094,63.411 -55.36,65.36 -58.625,67.312C-60.205,68.257 -60.205,68.257 -61.817,69.221C-67.065,72.361 -72.307,75.511 -77.547,78.664C-85.895,83.683 -94.288,88.626 -102.678,93.573C-108.205,96.835 -113.728,100.104 -119.25,103.375C-119.828,103.717 -120.405,104.059 -121,104.411C-128.182,108.666 -135.35,112.942 -142.5,117.25C-151.411,122.617 -160.385,127.874 -169.364,133.127C-177.118,137.664 -184.858,142.221 -192.547,146.867C-196.086,148.999 -199.644,151.097 -203.203,153.195C-204.413,153.909 -205.623,154.624 -206.833,155.338C-208.644,156.406 -210.455,157.474 -212.268,158.538C-228.047,166.768 -228.047,166.768 -238.625,180.312C-239.075,183.454 -239.251,186.441 -239.227,189.613C-239.745,193.126 -240.89,194.113 -243.625,196.312C-245.182,197.333 -246.768,198.309 -248.375,199.25C-258.887,205.797 -268.858,213.902 -277.242,223.02C-278.625,224.312 -278.625,224.312 -280.625,224.312C-280.893,225.117 -281.161,225.921 -281.438,226.75C-281.829,227.596 -282.221,228.441 -282.625,229.312C-283.615,229.643 -284.605,229.972 -285.625,230.312C-285.921,166.605 -285.921,166.605 -280.625,155.312C-280.225,154.409 -279.826,153.505 -279.414,152.574C-270.957,135.294 -255.282,125.195 -238.912,116.33C-232.718,112.967 -226.692,109.376 -220.688,105.688C-202.218,94.36 -183.523,83.414 -164.824,72.472C-156.571,67.642 -148.345,62.771 -140.154,57.837C-129.774,51.586 -119.34,45.426 -108.911,39.257C-105.833,37.436 -102.756,35.613 -99.68,33.789C-90.14,28.138 -80.586,22.514 -70.969,16.994C-67.063,14.748 -63.23,12.436 -59.438,10C-41.915,-0.507 -19.875,-4.504 0,0Z" style="fill:url(#_Linear5);fill-rule:nonzero;"/></g></g></g></g><defs><linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.886204,1.005624,-1.005624,0.886204,0.356472,-0.687012)"><stop offset="0" style="stop-color:rgb(45,212,191);stop-opacity:1"/><stop offset="0.45" style="stop-color:rgb(14,165,233);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(29,78,216);stop-opacity:1"/></linearGradient><linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.886204,1.005624,-1.005624,0.886204,-0.345188,-0.687012)"><stop offset="0" style="stop-color:rgb(45,212,191);stop-opacity:1"/><stop offset="0.45" style="stop-color:rgb(14,165,233);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(29,78,216);stop-opacity:1"/></linearGradient><linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(537.387522,0,0,624.685093,-220.778192,76.884799)"><stop offset="0" style="stop-color:rgb(29,78,216);stop-opacity:1"/><stop offset="0.54" style="stop-color:rgb(14,165,233);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(45,212,191);stop-opacity:1"/></linearGradient><linearGradient id="_Linear4" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(537.387522,0,0,624.685093,-534.102411,-88.798795)"><stop offset="0" style="stop-color:rgb(29,78,216);stop-opacity:1"/><stop offset="0.54" style="stop-color:rgb(14,165,233);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(45,212,191);stop-opacity:1"/></linearGradient><linearGradient id="_Linear5" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(537.387522,0,0,624.685093,-285.727411,310.513705)"><stop offset="0" style="stop-color:rgb(29,78,216);stop-opacity:1"/><stop offset="0.54" style="stop-color:rgb(14,165,233);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(45,212,191);stop-opacity:1"/></linearGradient></defs></svg>
+
+    <div class="appswitch" role="group" aria-label="Werkzeug">
+      <button type="button" id="app-converter" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5 2.5 10 7 15M13 5l4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Converter</button>
+      <button type="button" id="app-builder" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="2.5" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="11" width="15" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/></svg>Builder</button>
+    </div>
+  </header>
+
+  <div id="view-converter" style="display:flex;flex-direction:column;gap:24px">
+  <section class="intro">
+    <h1>Dein E-Mail-HTML. <span class="grad">Sauberes MJML.</span></h1>
+    <p>Füge Deine Mail ein – condooOS baut daraus geprüftes MJML, das direkt in Deinen Builder passt.</p>
+  </section>
+
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="in-title">
+        <div class="card-head">
+          <h2 id="in-title"><span id="in-label">HTML einfügen</span></h2>
+          <div class="seg" role="group" aria-label="Modus">
+            <button type="button" id="mode-convert" aria-pressed="true">HTML → MJML</button>
+            <button type="button" id="mode-repair" aria-pressed="false">MJML reparieren</button>
+          </div>
+        </div>
+        <textarea id="input" spellcheck="false" wrap="soft" aria-labelledby="in-title" placeholder="Füge hier Dein E-Mail-HTML ein …"></textarea>
+        <div class="field-meta">
+          <span id="in-hint">Erkennt Stripo-, Mailchimp- und Co.-HTML und liefert Builder-fertiges MJML.</span>
+          <span><span class="count" id="in-size"></span> · <button type="button" class="link-btn" id="clear">Leeren</button></span>
+        </div>
+        <div class="hint">
+          <label for="extra" style="position:absolute;left:-9999px">Zusatzwunsch</label>
+          <input id="extra" type="text" placeholder="Zusatzwunsch (optional), z. B. „Text 17px, Buttons grün“" autocomplete="off">
+        </div>
+        <div class="run-row">
+          <button type="button" class="btn primary" id="run">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c.4 2.9 2.6 5.1 5.5 5.5-2.9.4-5.1 2.6-5.5 5.5-.4-2.9-2.6-5.1-5.5-5.5C5.4 6.6 7.6 4.4 8 1.5Z" fill="currentColor"/></svg>
+            <span id="run-label">Umwandeln</span><kbd>⌘↵</kbd>
+          </button>
+          <button type="button" class="btn stop" id="stop" hidden>Stopp</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="ins-title">
+        <h2 id="ins-title">Prüfung</h2>
+        <div class="status" id="status" data-state="idle" aria-live="polite"><span class="dot"></span><span id="status-text">Starte eine Umwandlung, um das Prüfergebnis zu sehen.</span></div>
+        <div class="checks" id="checks"></div>
+        <ul class="rules" aria-label="Was automatisch beachtet wird">
+          <li>Offizieller MJML-Validator – Fehler werden automatisch nachgebessert.</li>
+          <li>Builder-Regeln: Bilder und Buttons in eigener Zeile, ein Textblock pro Absatz, alle Angaben direkt am Block.</li>
+          <li>Texte, Links und Platzhalter wie {{contact.first_name}} bleiben unverändert.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="out-title">
+      <div class="card-head">
+        <h2 id="out-title" style="position:absolute;left:-9999px">Ergebnis</h2>
+        <div class="pills" role="tablist" aria-label="Ansicht">
+          <button type="button" class="pill-tab" role="tab" id="tab-code" aria-selected="true">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5 2.5 10 7 15M13 5l4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>MJML-Code
+          </button>
+          <button type="button" class="pill-tab" role="tab" id="tab-preview" aria-selected="false">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M1.5 10S4.6 4 10 4s8.5 6 8.5 6-3.1 6-8.5 6-8.5-6-8.5-6Z" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/></svg>Vorschau
+          </button>
+        </div>
+        <div class="out-tools">
+          <div class="mini" id="devices" role="group" aria-label="Gerät" hidden>
+            <button type="button" id="dev-desktop" aria-selected="true">Desktop</button>
+            <button type="button" id="dev-mobile" aria-selected="false">Handy</button>
+          </div>
+          <button type="button" class="btn small" id="copy">Kopieren</button>
+          <button type="button" class="btn small" id="save" hidden>.mjml speichern</button>
+        </div>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 6 3 12l5.5 6M15.5 6 21 12l-5.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Dein MJML erscheint hier.</h3>
+        <p>Füge links Dein HTML ein und klick auf „Umwandeln“. <button type="button" class="link-btn" id="load-example">Beispiel laden</button></p>
+      </div>
+      <textarea id="output" spellcheck="false" wrap="soft" aria-label="MJML-Ergebnis"></textarea>
+      <div class="preview" id="preview" data-device="desktop" hidden>
+        <iframe id="frame" title="Vorschau der E-Mail"></iframe>
+      </div>
+      <div class="field-meta">
+        <span id="out-hint">Builder-fertiges MJML zum Kopieren.</span>
+        <span class="count" id="out-size"></span>
+      </div>
+      <p class="preview-note" id="preview-note" hidden>Externe Bilder werden in dieser Vorschau aus Sicherheitsgründen blockiert. In Deinem Builder erscheinen sie normal.</p>
+    </section>
+  </div>
+  </div>
+  <div id="view-builder" hidden>
+    <div class="b-bar">
+      <div class="grp">
+        <label for="b-title" style="position:absolute;left:-9999px">Name der Mail</label>
+        <input id="b-title" class="b-title" type="text" value="Neue E-Mail" autocomplete="off">
+        <button type="button" class="icon-btn" id="b-undo" title="Rückgängig (⌘Z)" aria-label="Rückgängig"><svg viewBox="0 0 20 20" fill="none"><path d="M7.5 5 3.5 9l4 4M4 9h8a4.5 4.5 0 0 1 0 9H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="icon-btn" id="b-redo" title="Wiederholen (⇧⌘Z)" aria-label="Wiederholen"><svg viewBox="0 0 20 20" fill="none"><path d="M12.5 5l4 4-4 4M16 9H8a4.5 4.5 0 0 0 0 9h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mini" role="group" aria-label="Gerät">
+          <button type="button" id="b-dev-desktop" aria-selected="true">Desktop</button>
+          <button type="button" id="b-dev-mobile" aria-selected="false">Handy</button>
+        </div>
+      </div>
+      <div class="grp">
+        <button type="button" class="btn small" id="b-new">Neu</button>
+        <button type="button" class="btn small" id="b-copy">MJML kopieren</button>
+        <button type="button" class="btn small brand" id="b-export">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5 2.5 10 7 15M13 5l4.5 5-4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>MJML ansehen
+        </button>
+      </div>
+    </div>
+
+    <div class="b-grid" style="margin-top:18px">
+      <aside class="card b-side" aria-label="Bausteine">
+        <div class="b-tabs" role="tablist">
+          <button type="button" role="tab" id="bt-blocks" aria-selected="true">Blöcke</button>
+          <button type="button" role="tab" id="bt-tpl" aria-selected="false">Vorlagen</button>
+          <button type="button" role="tab" id="bt-design" aria-selected="false">Design</button>
+        </div>
+        <div id="bp-blocks">
+          <div class="lib" id="b-lib"></div>
+          <p class="side-hint" style="margin-top:12px">Zieh einen Block in die Mail – oder klick ihn an, dann landet er unter dem ausgewählten Block.</p>
+        </div>
+        <div id="bp-tpl" hidden>
+          <div class="tpl-list" id="b-tpls"></div>
+        </div>
+        <div id="bp-design" hidden style="display:flex;flex-direction:column;gap:12px"></div>
+      </aside>
+
+      <section class="b-stage" id="b-stage" aria-label="E-Mail">
+        <div class="e-root" id="b-root">
+          <div class="e-mail" id="b-mail"></div>
+        </div>
+      </section>
+
+      <aside class="card b-props" id="b-props" aria-label="Einstellungen"></aside>
+    </div>
+  </div>
+
+  <div class="modal" id="b-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+      <div class="card-head">
+        <h2 id="bm-title">MJML für Deinen Builder</h2>
+        <div class="out-tools">
+          <div class="pills" role="tablist">
+            <button type="button" class="pill-tab" role="tab" id="bm-tab-code" aria-selected="true">Code</button>
+            <button type="button" class="pill-tab" role="tab" id="bm-tab-prev" aria-selected="false">Vorschau</button>
+          </div>
+          <button type="button" class="btn small" id="bm-copy">Kopieren</button>
+          <button type="button" class="btn small" id="bm-save" hidden>.mjml speichern</button>
+          <button type="button" class="icon-btn" id="bm-close" aria-label="Schließen"><svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <div class="checks" id="bm-checks"></div>
+      <div class="modal-body">
+        <textarea id="bm-code" readonly spellcheck="false" wrap="soft" aria-label="MJML-Code"></textarea>
+        <div class="preview" id="bm-preview" hidden><iframe id="bm-frame" title="Vorschau der E-Mail"></iframe></div>
+      </div>
+      <div class="field-meta"><span>Einfach über „Import MJML“ in Deinen Builder einfügen.</span><span class="count" id="bm-count"></span></div>
+    </div>
+  </div>
+  <div class="toast" id="b-toast" hidden><span id="b-toast-text"></span><button type="button" id="b-toast-undo">Rückgängig</button></div>
+</div>
+
+<script type="text/plain" id="ex-html"><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html dir="ltr" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="telephone=no" name="format-detection">
+    <title></title>
+    <!--[if (mso 16)]>
+    <style type="text/css">
+    a {text-decoration: none;}
+    </style>
+    <![endif]-->
+    <!--[if gte mso 9]><style>sup { font-size: 100% !important; }</style><![endif]-->
+  </head>
+  <body class="body">
+    <div dir="ltr" class="es-wrapper-color">
+      <!--[if gte mso 9]>
+ <v:background xmlns:v="urn:schemas-microsoft-com:vml" fill="t">
+   <v:fill type="tile"  color="#fbfbfb" ></v:fill>
+ </v:background>
+<![endif]-->
+      <table width="100%" cellspacing="0" cellpadding="0" class="es-wrapper">
+        <tbody>
+          <tr>
+            <td valign="top" class="esd-email-paddings">
+              <table cellspacing="0" cellpadding="0" align="center" class="esd-header-popover es-header">
+                <tbody>
+                  <tr>
+                    <td align="center" class="esd-stripe">
+                      <table width="600" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center" class="es-header-body">
+                        <tbody>
+                          <tr>
+                            <td align="left" class="esd-structure es-p30">
+                              <table cellspacing="0" cellpadding="0" align="right" class="es-right">
+                                <tbody>
+                                  <tr>
+                                    <td width="540" align="left" class="esd-container-frame">
+                                      <table width="100%" cellspacing="0" cellpadding="0">
+                                        <tbody>
+                                          <tr>
+                                            <td align="center" height="10" class="esd-block-spacer" style="font-size: 0"></td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table cellspacing="0" cellpadding="0" align="center" class="es-content">
+                <tbody>
+                  <tr>
+                    <td align="center" class="esd-stripe">
+                      <table width="600" cellspacing="0" cellpadding="0" bgcolor="transparent" align="center" class="es-content-body" style="background-color: transparent">
+                        <tbody>
+                          <tr>
+                            <td align="left" bgcolor="#ffffff" class="esd-structure es-p30 es-m-p0b" style="border-radius: 30px 30px 0 0; background-color: #ffffff">
+                              <table width="100%" cellspacing="0" cellpadding="0">
+                                <tbody>
+                                  <tr>
+                                    <td width="540" valign="top" align="center" class="esd-container-frame">
+                                      <table width="100%" cellspacing="0" cellpadding="0">
+                                        <tbody>
+                                          <tr>
+                                            <td align="center" height="180" class="esd-block-image es-p40b es-m-p20b h-auto" style="font-size: 0">
+                                              <a target="_blank" href="https://condoo.io">
+                                                <img src="https://fmbovvc.stripocdn.email/content/guids/CABINET_f52665b88b19687a5876d52a1d7354d81cdf2138e3dac0ba2427ef5a66e934da/images/condooosemailheader.png" alt="condooOS Logo" height="180" title="condooOS Logo" class="esd-gen-image adapt-img">
+                                              </a>
+                                            </td>
+                                          </tr>
+                                          <tr>
+                                            <td align="left" esd-text-align="left" class="esd-block-text">
+                                              <p>
+                                                Hi {{contact.first_name}}, willkommen bei condooOS
+                                              </p>
+                                              <p>
+                                                <br>Du hast Dich nicht für das nächste einzelne Tool entschieden. Du hast Dich für einen Ort entschieden, an dem Dein Marketing, Deine Kontakte, Termine, Kommunikation und Automationen endlich zusammenlaufen können.
+                                              </p>
+                                              <p>
+                                                <br>Und das Beste: Dein Zugang ist bereits aktiv. Deine Karte ist hinterlegt, Du musst nichts mehr freischalten und kannst direkt loslegen.
+                                              </p>
+                                              <p>
+                                                <br>Bitte versuche heute nicht, jede Funktion auf einmal zu verstehen. Das wäre ungefähr so, als würdest Du in ein neues Haus ziehen und sofort jede Schublade perfekt sortieren wollen. Wir gehen die nächsten Tage gemeinsam Schritt für Schritt durch die Dinge, die Dir wirklich Zeit sparen und Kunden bringen können.
+                                              </p>
+                                              <p>
+                                                <br>Dein einziger Auftrag für heute: Logge Dich ein, schau Dich kurz um und mach condooOS zu Deinem neuen Zuhause für Dein Business.
+                                              </p>
+                                              <p>
+                                                <br>Jetzt bei condooOS einloggen und das Onboarding aufrufen:<br><a target="_blank" href="https://app.condoo.io/quick-start" style="color: #2563eb">https://app.condoo.io/quick-start</a>
+                                              </p>
+                                              <p>
+                                                <br>Damit Du jederzeit weißt, wo Du weitermachen kannst:<br>- <a target="_blank" href="https://my.condoo.community/communities/groups/condooos/home" style="color: #2563eb">[Zur condooOS Community]</a> – Austausch, Ideen und Updates<br>- <a target="_blank" href="https://app.condoo.io/quick-start" style="color: #2563eb">[Willkommensvideo ansehen]</a> – Dein schneller Überblick zum Start
+                                              </p>
+                                              <p>
+                                                <br>Morgen räumen wir erst einmal auf – damit Du endlich wieder Überblick hast.
+                                              </p>
+                                              <p>
+                                                <br>Marco & das condooOS Team
+                                              </p>
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table cellspacing="0" cellpadding="0" align="center" class="es-content">
+                <tbody>
+                  <tr>
+                    <td align="center" bgcolor="transparent" class="esd-stripe">
+                      <table width="600" cellpadding="0" cellspacing="0" bgcolor="transparent" align="center" class="es-content-body" style="background-color: transparent">
+                        <tbody>
+                          <tr>
+                            <td class="es-p30b">
+                              <table width="600" bgcolor="#ffffff" style="border-radius: 0 0 30px 30px; border-collapse: separate; background-color: #ffffff">
+                                <tr>
+                                  <td align="left" class="esd-structure es-p30r es-p30l es-p50b">
+                                    <table cellspacing="0" width="100%" cellpadding="0">
+                                      <tbody>
+                                        <tr>
+                                          <td align="left" width="540" class="esd-container-frame">
+                                            <table width="540" cellpadding="0" cellspacing="0" role="presentation">
+                                              <tbody>
+                                                <tr>
+                                                  <td align="center" class="esd-block-button">
+                                                    <!--[if mso]><a href="https://app.condoo.io/quick-start/" target="_blank" hidden>
+	<v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" esdevVmlButton href="https://app.condoo.io/quick-start/" style="height:41px; v-text-anchor:middle; width:212px" arcsize="50%" stroke="f"   fillcolor="#2563eb">
+		<w:anchorlock></w:anchorlock>
+		<center style='color:#ffffff; font-family:-apple-system, "system-ui", Aptos, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size:15px; font-weight:400; line-height:15px;  mso-text-raise:1px'>Onboarding öffnen</center>
+	</v:roundrect></a>
+<![endif]-->
+                                                    <!--[if !mso]><!-- -->
+                                                    <span class="es-button-border" style="background: #2563eb"> <a href="https://app.condoo.io/quick-start/" target="_blank" class="es-button" style="background: #2563eb; mso-border-alt: 10px solid #2563eb">
+                                                        Onboarding öffnen
+                                                      </a> </span>
+                                                    <!--<![endif]-->
+                                                  </td>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table cellspacing="0" cellpadding="0" align="center" class="esd-footer-popover es-footer">
+                <tbody>
+                  <tr>
+                    <td align="center" class="esd-stripe">
+                      <table width="600" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center" class="es-footer-body">
+                        <tbody>
+                          <tr>
+                            <td align="left" class="esd-structure es-p30r es-p30b es-p30l">
+                              <table cellspacing="0" cellpadding="0" align="right" class="es-right">
+                                <tbody>
+                                  <tr>
+                                    <td width="540" align="left" class="esd-container-frame">
+                                      <table width="100%" cellspacing="0" cellpadding="0">
+                                        <tbody>
+                                          <tr>
+                                            <td align="center" esd-text-align="center" class="esd-block-text es-text-4635">
+                                              <p class="es-text-mobile-size-10" style="font-size: 10px">
+                                                Du erhältst diese E-Mail als Nutzer von condooOS, der All-In-One Plattform für Europa. Dies ist Deine ganz persönliche Onboarding Serie. Du kannst Dich natürlich wieder austragen, aber dann können wir Dich nicht auf Deiner Reise mit condooOS begleiten.
+                                              </p>
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
+</script>
+<script type="text/plain" id="ex-mjml"><mjml>
+  <mj-head>
+    <mj-title>Willkommen bei condooOS</mj-title>
+  </mj-head>
+
+  <mj-body background-color="#f2f5fa" width="600px">
+
+    <!-- Abstand oben -->
+    <mj-section padding="0">
+      <mj-column padding="0">
+        <mj-spacer height="40px" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Headerbild (allein in eigener Zeile) -->
+    <mj-section background-color="#ffffff" border-radius="30px 30px 0 0" padding="30px 30px 40px 30px">
+      <mj-column padding="0">
+        <mj-image src="https://fmbovvc.stripocdn.email/content/guids/CABINET_f52665b88b19687a5876d52a1d7354d81cdf2138e3dac0ba2427ef5a66e934da/images/condooosemailheader.png" href="https://condoo.io" alt="condooOS Logo" title="condooOS Logo" padding="0" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Inhalt -->
+    <mj-section background-color="#ffffff" padding="0 30px">
+      <mj-column padding="0">
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16px" line-height="26px" color="#333333" align="left" padding="0 0 20px 0">Hi {{contact.first_name}}, willkommen bei condooOS</mj-text>
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16px" line-height="26px" color="#333333" align="left" padding="0 0 20px 0">Du hast Dich nicht für das nächste einzelne Tool entschieden. Du hast Dich für einen Ort entschieden, an dem Dein Marketing, Deine Kontakte, Termine, Kommunikation und Automationen endlich zusammenlaufen können.</mj-text>
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16px" line-height="26px" color="#333333" align="left" padding="0 0 20px 0">Und das Beste: Dein Zugang ist bereits aktiv. Deine Karte ist hinterlegt, Du musst nichts mehr freischalten und kannst direkt loslegen.</mj-text>
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16px" line-height="26px" color="#333333" align="left" padding="0 0 20px 0">Bitte versuche heute nicht, jede Funktion auf einmal zu verstehen. Das wäre ungefähr so, als würdest Du in ein neues Haus ziehen und sofort jede Schublade perfekt sortieren wollen. Wir gehen die nächsten Tage gemeinsam Schritt für Schritt durch die Dinge, die Dir wirklich Zeit sparen und Kunden bringen können.</mj-text>
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16px" line-height="26px" color="#333333" align="left" padding="0 0 20px 0">Dein einziger Auftrag für heute: Logge Dich ein, schau Dich kurz um und mach condooOS zu Deinem neuen Zuhause für Dein Business.</mj-text>
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16px" line-height="26px" color="#333333" align="left" padding="0 0 20px 0">Jetzt bei condooOS einloggen und das Onboarding aufrufen:<br /><a href="https://app.condoo.io/quick-start" target="_blank" style="color:#2563eb; text-decoration:underline;">https://app.condoo.io/quick-start</a></mj-text>
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16px" line-height="26px" color="#333333" align="left" padding="0 0 20px 0">Damit Du jederzeit weißt, wo Du weitermachen kannst:<br />– <a href="https://my.condoo.community/communities/groups/condooos/home" target="_blank" style="color:#2563eb; text-decoration:underline;">Zur condooOS Community</a> – Austausch, Ideen und Updates<br />– <a href="https://app.condoo.io/quick-start" target="_blank" style="color:#2563eb; text-decoration:underline;">Willkommensvideo ansehen</a> – Dein schneller Überblick zum Start</mj-text>
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16px" line-height="26px" color="#333333" align="left" padding="0 0 20px 0">Morgen räumen wir erst einmal auf – damit Du endlich wieder Überblick hast.</mj-text>
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16px" line-height="26px" color="#333333" align="left" padding="4px 0 32px 0">Marco &amp; das condooOS Team</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Button -->
+    <mj-section background-color="#ffffff" border-radius="0 0 30px 30px" padding="0 30px 50px 30px">
+      <mj-column padding="0">
+        <mj-button href="https://app.condoo.io/quick-start/" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" background-color="#2563eb" color="#ffffff" font-size="16px" font-weight="600" line-height="20px" border-radius="24px" inner-padding="14px 32px" padding="0" align="center">Onboarding öffnen</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer -->
+    <mj-section padding="24px 30px 40px 30px">
+      <mj-column padding="0">
+        <mj-text font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11px" line-height="17px" color="#8a8f98" align="center" padding="0">Du erhältst diese E-Mail als Nutzer von condooOS, der All-In-One Plattform für Europa. Dies ist Deine ganz persönliche Onboarding Serie. Du kannst Dich natürlich wieder austragen, aber dann können wir Dich nicht auf Deiner Reise mit condooOS begleiten.</mj-text>
+      </mj-column>
+    </mj-section>
+
+  </mj-body>
+</mjml>
+</script>
+<script src="assets/mjml-browser-4.15.3.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const input = $("input"), output = $("output"), statusEl = $("status"), statusText = $("status-text");
+  let mode = "convert", ctl = null, busy = false;
+  let lastHtml = "";
+
+  // ---------- Server-Anbindung ----------
+  const API = "api/convert.php";
+  $("save").hidden = false;
+  function saveFile(name, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    const a = document.createElement("a"); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  // ---------- Hilfen ----------
+  const kb = (s) => (new Blob([s]).size / 1024).toFixed(1).replace(".", ",") + " KB";
+  const nf = new Intl.NumberFormat("de-DE");
+  const count = (s) => `${nf.format(s.length)} Zeichen · ${kb(s)}`;
+  function setStatus(state, text) { statusEl.dataset.state = state; statusText.textContent = text; }
+  let tab = "code";
+  function updateSizes() {
+    $("in-size").textContent = count(input.value);
+    $("out-size").textContent = count(output.value);
+    syncOut();
+  }
+  // Leer-Zustand zeigen, solange es noch kein Ergebnis gibt
+  function syncOut() {
+    const has = !!output.value.trim() || busy;
+    $("empty").hidden = !(tab === "code" && !has);
+    output.hidden = !(tab === "code" && has);
+  }
+
+  // HTML vorab entschlacken: Kommentare/Outlook-Code, Meta-Kram und Leerraum entfernen
+  function cleanHtml(src) {
+    const notes = [];
+    const bg = src.match(/<v:fill[^>]*color="(#[0-9a-fA-F]{3,8})"/);
+    if (bg) notes.push("Hintergrundfarbe der gesamten Mail laut Outlook-Code: " + bg[1]);
+    let s = src.replace(/<!--[\s\S]*?-->/g, "");
+    const doc = new DOMParser().parseFromString(s, "text/html");
+    let css = [...doc.querySelectorAll("style")].map((x) => x.textContent).join("\n");
+    css = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").trim().slice(0, 14000);
+    doc.querySelectorAll("style,script,meta,title,link,xml,noscript,o\\:officedocumentsettings").forEach((e) => e.remove());
+    doc.body.querySelectorAll("*").forEach((el) => {
+      for (const a of [...el.attributes]) {
+        if (/^(cellspacing|cellpadding|role|dir|xmlns.*|esd-.*|esdev.*|data-.*)$/i.test(a.name)) el.removeAttribute(a.name);
+      }
+    });
+    const bodyStyle = doc.body.getAttribute("style") || doc.body.getAttribute("bgcolor");
+    if (bodyStyle) notes.push("body-Attribute: " + bodyStyle);
+    const html = doc.body.innerHTML.replace(/\s{2,}/g, " ").replace(/>\s+</g, "> <").trim();
+    return { html, css, notes };
+  }
+
+  function extractMjml(text) {
+    const fence = text.match(/```(?:xml|mjml|html)?\s*\n([\s\S]*?)```/);
+    if (fence) return fence[1].trim();
+    const a = text.indexOf("<mjml"), b = text.lastIndexOf("</mjml>");
+    if (a !== -1 && b !== -1) return text.slice(a, b + 7).trim();
+    return text.trim();
+  }
+
+  // ---------- MJML prüfen & kompilieren ----------
+  // Eigene Prüfung für den condooOS-Builder: Bild/Button muss allein in seiner Spalte stehen
+  function builderIssues(code) {
+    const out = [], re = /<mj-column\b[^>]*>([\s\S]*?)<\/mj-column>/g;
+    let m;
+    while ((m = re.exec(code))) {
+      const tags = m[1].replace(/<!--[\s\S]*?-->/g, "").match(/<mj-(text|image|button|divider|spacer|social|table|raw|carousel|navbar|accordion)\b/g) || [];
+      if (tags.length > 1 && tags.some((x) => x === "<mj-image" || x === "<mj-button")) {
+        const line = code.slice(0, m.index).split("\n").length;
+        out.push({ line, message: `Builder: Die Spalte ab Zeile ${line} enthält ein Bild oder einen Button zusammen mit anderen Elementen. Bild und Button müssen allein in einer eigenen mj-section/mj-column stehen.` });
+      }
+    }
+    if (/<mj-attributes\b|<mj-class\b/.test(code)) out.push({ message: "Builder: <mj-attributes>/<mj-class> werden vom Builder ignoriert. Alle Angaben direkt an die Elemente schreiben." });
+    const need = ["font-family", "font-size", "line-height", "color", "padding"];
+    const bare = (code.match(/<mj-text\b[^>]*>/g) || []).filter((tag) => need.some((a) => !new RegExp("\\s" + a + "=").test(tag))).length;
+    if (bare) out.push({ message: `Builder: ${bare} mj-text-Blöcke ohne vollständige Angaben (font-family, font-size, line-height, color, padding). Sonst setzt der Builder enge Standardwerte ein.` });
+    return out;
+  }
+  function compile(code) {
+    if (typeof window.mjml !== "function") return { html: "", errors: null };
+    try {
+      const r = window.mjml(code, { validationLevel: "soft", minify: false });
+      return { html: r.html || "", errors: (r.errors || []).concat(builderIssues(code)) };
+    } catch (e) {
+      return { html: "", errors: [{ message: String((e && e.message) || e) }] };
+    }
+  }
+
+  window.condooTools = { compile };
+
+  function renderChecks(code) {
+    const box = $("checks");
+    box.replaceChildren();
+    if (!code.trim()) { lastHtml = ""; return null; }
+    const r = compile(code);
+    lastHtml = r.html;
+    if (r.errors === null) {
+      box.innerHTML = '<div><span class="badge warn">Validator nicht geladen</span></div>';
+      return r;
+    }
+    const head = document.createElement("div");
+    const pill = document.createElement("span");
+    if (!r.errors.length) { pill.className = "badge ok"; pill.textContent = "✓ Gültiges MJML – 0 Fehler"; }
+    else { pill.className = "badge bad"; pill.textContent = r.errors.length + (r.errors.length === 1 ? " Fehler" : " Fehler") + " gefunden"; }
+    head.append(pill);
+    box.append(head);
+    if (r.errors.length) {
+      const ul = document.createElement("ul"); ul.className = "errlist";
+      r.errors.slice(0, 12).forEach((e) => { const li = document.createElement("li"); li.textContent = e.formattedMessage || e.message; ul.append(li); });
+      box.append(ul);
+    }
+    if (!$("preview").hidden) showPreview();
+    return r;
+  }
+
+  // Vorschau direkt ins iframe schreiben (srcdoc wird im Viewer blockiert)
+  function showPreview() {
+    const html = lastHtml || '<p style="font:14px sans-serif;color:#667;padding:24px">Noch keine Vorschau – der MJML-Code ist leer oder ungültig.</p>';
+    const safe = html.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<head([^>]*)>/i, '<head$1><base target="_blank">');
+    try {
+      const doc = $("frame").contentDocument;
+      doc.open(); doc.write(safe); doc.close();
+    } catch {
+      $("frame").srcdoc = safe;
+    }
+  }
+
+  // ---------- Umwandeln ----------
+  const ERR = {
+    sitzung: "Deine Sitzung ist abgelaufen. Lade das MJML Studio in condooOS neu.",
+    herkunft: "Bitte öffne das MJML Studio über condooOS.",
+    "limit-nutzer": "Dein Tageslimit für Umwandlungen ist erreicht. Morgen geht es weiter.",
+    "limit-gesamt": "Das Tageslimit für heute ist erreicht. Morgen geht es weiter.",
+    "zu-gross": "Das HTML ist zu groß für eine Umwandlung. Teile die Mail auf oder entferne große CSS-Blöcke.",
+    zeit: "Das hat zu lange gedauert. Versuch es noch einmal – oder mit einer kürzeren Mail.",
+    ueberlastet: "Claude ist gerade stark ausgelastet. Versuch es in einer Minute noch einmal.",
+    abgelehnt: "Claude hat diese Anfrage abgelehnt. Prüfe den eingefügten Inhalt.",
+    "kein-key": "Der Server ist noch nicht fertig eingerichtet (API-Schlüssel fehlt).",
+    netz: "Keine Verbindung zum Server. Prüfe Deine Internetverbindung.",
+  };
+  const errText = (e) => ERR[e && e.code] || "Die Umwandlung wurde unterbrochen. Klick noch einmal auf „Umwandeln“.";
+
+  function setBusy(on) {
+    busy = on;
+    $("run").disabled = on; $("stop").hidden = !on;
+    $("mode-convert").disabled = on; $("mode-repair").disabled = on;
+    syncOut();
+  }
+
+  async function ask(payload) {
+    ctl = new AbortController();
+    let res;
+    try {
+      res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctl.signal, credentials: "same-origin" });
+    } catch (e) { throw { code: e && e.name === "AbortError" ? "cancelled" : "netz" }; }
+    let j = null;
+    try { j = await res.json(); } catch {}
+    if (!res.ok || !j || !j.ok) throw { code: (j && j.fehler) || "http-" + res.status };
+    return { code: extractMjml(j.text), truncated: !!j.gekuerzt };
+  }
+  // Fortschritt mit Sekundenzähler, solange der Server arbeitet
+  let tick;
+  function busyStatus(text) {
+    const t0 = Date.now(); clearInterval(tick);
+    const upd = () => setStatus("busy", `${text} ${Math.round((Date.now() - t0) / 1000)} s`);
+    upd(); tick = setInterval(upd, 1000);
+  }
+  const errMsgs = (errors) => errors.map((x) => x.formattedMessage || x.message);
+
+  async function run() {
+    if (busy) return;
+    const src = input.value.trim();
+    if (!src) { setStatus("warn", mode === "convert" ? "Füge zuerst links Dein HTML ein." : "Füge zuerst links Deinen MJML-Code ein."); input.focus(); return; }
+    const extra = $("extra").value.trim();
+    if (mode === "convert" && /<mjml[\s>]/i.test(src)) setMode("repair");
+    let payload;
+    if (mode === "convert") {
+      const c = cleanHtml(src);
+      payload = { modus: "umwandeln", inhalt: c.html, css: c.css, hinweise: c.notes, wunsch: extra };
+      if (c.html.length + c.css.length > 60000) { setStatus("bad", ERR["zu-gross"]); return; }
+    } else {
+      if (src.length > 60000) { setStatus("bad", ERR["zu-gross"]); return; }
+      payload = { modus: "reparieren", inhalt: src, fehler: errMsgs(compile(src).errors || []), wunsch: extra };
+    }
+    setBusy(true);
+    try {
+      output.value = ""; updateSizes(); showTab("code");
+      busyStatus(mode === "convert" ? "Claude wandelt um … (meist 20–60 Sekunden)" : "Claude repariert … (meist 20–60 Sekunden)");
+      let { code, truncated } = await ask(payload);
+      output.value = code; updateSizes();
+      let r = renderChecks(code);
+
+      // Automatische Nachbesserung, falls der Validator noch Fehler findet
+      if (r && r.errors && r.errors.length) {
+        busyStatus(`Validator meldet ${r.errors.length} Fehler – Claude korrigiert automatisch …`);
+        ({ code, truncated } = await ask({ modus: "reparieren", inhalt: code, fehler: errMsgs(r.errors), wunsch: extra }));
+        output.value = code; updateSizes();
+        r = renderChecks(code);
+      }
+      clearInterval(tick);
+      if (truncated) setStatus("warn", "Die Antwort wurde gekürzt – die Mail ist sehr lang. Prüfe das Ende des Codes.");
+      else if (r && r.errors && r.errors.length) setStatus("warn", "Fertig, aber mit Fehlern. Klick auf „MJML reparieren“ und dann „Reparieren“ für einen weiteren Versuch.");
+      else setStatus("ok", `Fertig. ${kb(src)} ${mode === "convert" ? "HTML" : "MJML"} → ${kb(code)} MJML, geprüft und gültig.`);
+    } catch (e) {
+      clearInterval(tick);
+      if (e && e.code === "cancelled") setStatus("idle", "Abgebrochen.");
+      else setStatus("bad", errText(e));
+      updateSizes(); renderChecks(output.value);
+    } finally {
+      setBusy(false); ctl = null;
+    }
+  }
+
+  // ---------- Bedienung ----------
+  function setMode(m) {
+    mode = m;
+    $("mode-convert").setAttribute("aria-pressed", String(m === "convert"));
+    $("mode-repair").setAttribute("aria-pressed", String(m === "repair"));
+    $("in-label").textContent = m === "convert" ? "HTML einfügen" : "MJML einfügen";
+    input.placeholder = m === "convert" ? "Füge hier Dein E-Mail-HTML ein …" : "Füge hier Deinen MJML-Code ein …";
+    $("run-label").textContent = m === "convert" ? "Umwandeln" : "Reparieren";
+  }
+  function showTab(t) {
+    const prev = t === "preview";
+    $("tab-code").setAttribute("aria-selected", String(!prev));
+    $("tab-preview").setAttribute("aria-selected", String(prev));
+    tab = prev ? "preview" : "code";
+    $("preview").hidden = !prev; $("preview-note").hidden = !prev; $("devices").hidden = !prev;
+    syncOut();
+    if (prev) showPreview();
+  }
+  function setDevice(d) {
+    $("preview").dataset.device = d;
+    $("dev-desktop").setAttribute("aria-selected", String(d === "desktop"));
+    $("dev-mobile").setAttribute("aria-selected", String(d === "mobile"));
+  }
+
+  $("mode-convert").onclick = () => setMode("convert");
+  $("mode-repair").onclick = () => setMode("repair");
+  $("run").onclick = run;
+  $("stop").onclick = () => ctl && ctl.abort();
+  $("load-example").onclick = () => { setMode("convert"); loadExample(); };
+  function clearAll() {
+    output.value = ""; lastHtml = ""; $("checks").replaceChildren(); updateSizes();
+    if (tab === "preview") showPreview();
+    setStatus("idle", mode === "convert" ? "Füge Dein HTML ein und klick auf „Umwandeln“." : "Füge Deinen MJML-Code ein und klick auf „Reparieren“.");
+  }
+  $("clear").onclick = () => { input.value = ""; clearAll(); input.focus(); setStatus("idle", mode === "convert" ? "Füge Dein HTML ein und klick auf „Umwandeln“." : "Füge Deinen MJML-Code ein und klick auf „Reparieren“."); };
+  $("tab-code").onclick = () => showTab("code");
+  $("tab-preview").onclick = () => showTab("preview");
+  $("dev-desktop").onclick = () => setDevice("desktop");
+  $("dev-mobile").onclick = () => setDevice("mobile");
+  input.addEventListener("input", () => {
+    if (!input.value.trim() && !busy) clearAll();
+    else updateSizes();
+  });
+  let t; output.addEventListener("input", () => { updateSizes(); clearTimeout(t); t = setTimeout(() => renderChecks(output.value), 400); });
+  input.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") run(); });
+
+  $("copy").onclick = async () => {
+    const b = $("copy");
+    if (!output.value.trim()) return;
+    try { await navigator.clipboard.writeText(output.value); b.textContent = "Kopiert ✓"; }
+    catch { showTab("code"); output.focus(); output.select(); b.textContent = "Markiert – ⌘C drücken"; }
+    setTimeout(() => (b.textContent = "Kopieren"), 2200);
+  };
+  $("save").onclick = () => { if (output.value.trim()) saveFile("email.mjml", output.value); };
+
+  // ---------- Startzustand: Beispiel ----------
+  function loadExample() {
+    input.value = $("ex-html").textContent.trim();
+    output.value = $("ex-mjml").textContent.trim();
+    updateSizes();
+    const r = renderChecks(output.value);
+    if (r && r.errors && !r.errors.length) setStatus("ok", `Beispiel: ${kb(input.value)} HTML → ${kb(output.value)} MJML, gültig und Builder-fertig. Füge Dein eigenes HTML ein und klick auf „Umwandeln“.`);
+  }
+  if (typeof window.mjml === "function") loadExample(); else window.addEventListener("load", loadExample);
+})();
+</script>
+<script>
+(() => {
+  const set = (v) => {
+    const b = v === "builder";
+    document.getElementById("view-converter").hidden = b;
+    document.getElementById("view-builder").hidden = !b;
+    document.getElementById("app-converter").setAttribute("aria-pressed", String(!b));
+    document.getElementById("app-builder").setAttribute("aria-pressed", String(b));
+    document.body.classList.toggle("is-builder", b);
+    try { localStorage.setItem("condoo-app-view", v); } catch {}
+  };
+  document.getElementById("app-converter").onclick = () => set("converter");
+  document.getElementById("app-builder").onclick = () => set("builder");
+  let v = "converter";
+  try { v = localStorage.getItem("condoo-app-view") || v; } catch {}
+  if (location.hash === "#builder") v = "builder";
+  set(v);
+})();
+</script>
+<script>
+// ================= condooOS E-Mail-Builder =================
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "style") el.style.cssText = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k === "html") el.innerHTML = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(k));
+    return el;
+  };
+  const svg = (inner, vb = "0 0 20 20") => { const t = document.createElement("template"); t.innerHTML = `<svg viewBox="${vb}" fill="none" aria-hidden="true">${inner}</svg>`; return t.content.firstChild; };
+  const ICON = {
+    heading: '<path d="M5 4v12M15 4v12M5 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    text: '<path d="M3 5h14M3 9h14M3 13h14M3 17h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    image: '<rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="8" r="1.6" fill="currentColor"/><path d="m3 15 4.5-4.5 3 3L13 11l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    button: '<rect x="2" y="6" width="16" height="8" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M7 10h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    columns: '<rect x="2.5" y="4" width="6.5" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 6h6M12 9.5h6M12 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    callout: '<rect x="2.5" y="4" width="15" height="12" rx="3" fill="currentColor" opacity=".18"/><path d="M6 8.5h8M6 11.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    divider: '<path d="M2 10h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 5h8M6 15h8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".4"/>',
+    spacer: '<path d="M10 3v14M7 6l3-3 3 3M7 14l3 3 3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    footer: '<path d="M3 4h14M3 7h14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".35"/><path d="M5 13h10M7 16h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    up: '<path d="M10 15V5M5.5 9.5 10 5l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    down: '<path d="M10 5v10M5.5 10.5 10 15l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    copy: '<rect x="6.5" y="6.5" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5" stroke="currentColor" stroke-width="1.6"/>',
+    trash: '<path d="M4 6h12M8 6V4.5h4V6M6 6l.7 10h6.6L14 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    grip: '<circle cx="7.5" cy="5" r="1.4" fill="currentColor"/><circle cx="12.5" cy="5" r="1.4" fill="currentColor"/><circle cx="7.5" cy="10" r="1.4" fill="currentColor"/><circle cx="12.5" cy="10" r="1.4" fill="currentColor"/><circle cx="7.5" cy="15" r="1.4" fill="currentColor"/><circle cx="12.5" cy="15" r="1.4" fill="currentColor"/>',
+    pointer: '<path d="M5 3l10 6-4.5 1.5L13 16l-2 1-2.5-5.5L5 14V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  };
+
+  // ---------- Bausteine ----------
+  const TYPES = {
+    heading: { label: "Überschrift", variants: [["h1", "Groß"], ["h2", "Mittel"], ["h3", "Klein"]], def: () => ({ text: "Deine Überschrift", align: "left", pt: 0, pb: 16 }) },
+    text: { label: "Text", variants: [["normal", "Normal"], ["lead", "Einleitung"], ["small", "Klein & grau"]], def: () => ({ html: "Hier steht Dein Text. Klick hinein und schreib einfach los.", align: "left", pt: 0, pb: 20 }) },
+    image: { label: "Bild", variants: [["full", "Volle Breite"], ["rounded", "Abgerundet"], ["logo", "Logo (klein)"]], def: () => ({ src: "", ph: true, art: 0, alt: "Bild", href: "", width: "", align: "center", pt: 0, pb: 24 }) },
+    button: { label: "Button", variants: [["filled", "Gefüllt"], ["outline", "Umrandet"], ["wide", "Volle Breite"]], def: () => ({ label: "Jetzt starten", href: "https://", align: "center", pt: 8, pb: 28 }) },
+    columns: { label: "Bild + Text", variants: [["left", "Bild links"], ["right", "Bild rechts"]], def: () => ({ src: "", ph: true, art: 1, alt: "Bild", href: "", heading: "Spalten-Überschrift", html: "Ein kurzer Text neben dem Bild – ideal für Funktionen, Produkte oder Artikel.", pt: 0, pb: 28 }) },
+    callout: { label: "Hinweisbox", variants: [["tint", "Hell hinterlegt"], ["accent", "Akzentfarbe"]], def: () => ({ html: "<b>Tipp:</b> Hier steht ein hervorgehobener Hinweis.", align: "left", pt: 22, pb: 22 }) },
+    divider: { label: "Trenner", variants: [["solid", "Linie"], ["dotted", "Gepunktet"]], def: () => ({ color: "#e5eaf0", thickness: 1, pt: 8, pb: 28 }) },
+    spacer: { label: "Abstand", variants: [], def: () => ({ height: 32 }) },
+    footer: { label: "Footer", variants: [["plain", "Schlicht"]], def: () => ({ html: "Du erhältst diese E-Mail, weil Du Dich bei uns angemeldet hast.", pt: 24, pb: 40 }) },
+  };
+  const FONTS = {
+    system: { label: "System (empfohlen)", css: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" },
+    arial: { label: "Arial", css: "Arial, Helvetica, sans-serif" },
+    helvetica: { label: "Helvetica", css: "Helvetica, Arial, sans-serif" },
+    verdana: { label: "Verdana", css: "Verdana, Geneva, sans-serif" },
+    tahoma: { label: "Tahoma", css: "Tahoma, Verdana, Segoe, sans-serif" },
+    trebuchet: { label: "Trebuchet MS", css: "Trebuchet MS, Lucida Grande, Lucida Sans Unicode, Tahoma, sans-serif" },
+    georgia: { label: "Georgia (Serif)", css: "Georgia, Times New Roman, Times, serif" },
+    times: { label: "Times New Roman (Serif)", css: "Times New Roman, Times, Georgia, serif" },
+    courier: { label: "Courier New (Schreibmaschine)", css: "Courier New, Courier, monospace" },
+  };
+  const HEAD_SIZE = { h1: 30, h2: 24, h3: 19 };
+  const TEXT_STYLE = { normal: [16, 26, "text"], lead: [19, 30, "text"], small: [13, 20, "muted"] };
+  const PLACEHOLDERS = [["{{contact.first_name}}", "Vorname"], ["{{contact.last_name}}", "Nachname"], ["{{contact.email}}", "E-Mail"]];
+  // ---------- Platzhalter (Fake-Logo + illustrierte Bilder) ----------
+  const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"215\" height=\"40\" viewBox=\"0 0 215 40\" fill=\"none\"><path d=\"M20 0C25.3043 4.00466e-07 30.3919 2.10669 34.1426 5.85742C34.8157 6.53058 35.4354 7.24719 36 8H20C16.8174 8 13.7651 9.26421 11.5146 11.5146C9.26421 13.7651 8 16.8174 8 20H20L36.9102 9.31934C38.1656 11.3074 39.0611 13.5027 39.5547 15.8027L32 20H40L39.9941 20.4971C39.8669 25.6213 37.776 30.5092 34.1426 34.1426C30.3919 37.8933 25.3043 40 20 40C14.6957 40 9.60815 37.8933 5.85742 34.1426C5.18426 33.4694 4.56459 32.7528 4 32H20C23.1826 32 26.2349 30.7358 28.4854 28.4854C30.5952 26.3755 31.8383 23.5608 31.9854 20.5947L32 20H20L3.08984 30.6787C1.83452 28.6906 0.941002 26.4951 0.447266 24.1953L8 20H0C8.00931e-07 14.6957 2.1067 9.60815 5.85742 5.85742C9.60815 2.1067 14.6957 -5.79361e-10 20 0Z\" fill=\"#0094F7\"/><path d=\"M92.2744 30.4434C93.2144 32.2056 95.0286 33.3154 97.3672 33.3154C99.7055 33.3152 101.519 32.2055 102.459 30.4434H105.977C104.813 33.9648 101.583 36.3191 97.3672 36.3193C93.1509 36.3193 89.9205 33.9649 88.7568 30.4434H92.2744Z\" fill=\"#003253\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M143.503 11.7598C148.863 11.7598 152.618 15.4468 152.618 20.7383C152.618 26.3371 148.453 29.5127 144.049 29.5127C141.318 29.5126 138.997 28.2833 137.768 26.0986V36.2715H134.524V20.7725C134.524 15.2761 138.28 11.7598 143.503 11.7598ZM143.537 14.7637C140.089 14.7637 137.768 17.222 137.768 20.6357C137.768 24.0496 140.089 26.5078 143.537 26.5078C147.019 26.5078 149.341 24.0497 149.341 20.6357C149.341 17.2219 147.019 14.7637 143.537 14.7637Z\" fill=\"#003253\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M78.0586 11.7598C83.3842 11.7598 87.1395 15.515 87.1396 20.6357C87.1396 25.7566 83.3843 29.5127 78.0586 29.5127C72.7329 29.5127 68.9775 25.7566 68.9775 20.6357C68.9777 15.515 72.7329 11.7598 78.0586 11.7598ZM78.0586 14.7637C74.5765 14.7637 72.255 17.2219 72.2549 20.6357C72.2549 24.0497 74.5764 26.5078 78.0586 26.5078C81.5408 26.5078 83.8623 24.0497 83.8623 20.6357C83.8622 17.2219 81.5407 14.7637 78.0586 14.7637Z\" fill=\"#003253\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M97.7266 11.7676H106.548V14.668H104.273C105.651 16.2132 106.448 18.2793 106.448 20.6357C106.448 25.7565 102.693 29.5125 97.3672 29.5127C92.0415 29.5127 88.2861 25.7566 88.2861 20.6357C88.2863 15.515 92.0415 11.7598 97.3672 11.7598C97.4878 11.7598 97.6076 11.7637 97.7266 11.7676ZM97.3672 14.7637C93.8851 14.7637 91.5636 17.2219 91.5635 20.6357C91.5635 24.0497 93.885 26.5078 97.3672 26.5078C100.849 26.5076 103.17 24.0495 103.17 20.6357C103.17 17.2221 100.849 14.7639 97.3672 14.7637Z\" fill=\"#003253\"/><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M116.675 11.7598C122 11.7598 125.756 15.515 125.756 20.6357C125.756 25.7566 122.001 29.5127 116.675 29.5127C111.349 29.5127 107.594 25.7566 107.594 20.6357C107.594 15.515 111.349 11.7598 116.675 11.7598ZM116.675 14.7637C113.193 14.7637 110.871 17.2219 110.871 20.6357C110.871 24.0497 113.193 26.5078 116.675 26.5078C120.157 26.5078 122.479 24.0497 122.479 20.6357C122.478 17.2219 120.157 14.7637 116.675 14.7637Z\" fill=\"#003253\"/><path d=\"M160.816 11.7598C164.845 11.7599 167.337 14.0475 167.405 16.9492H164.195C164.093 15.652 162.899 14.6955 160.851 14.6953C158.7 14.6953 157.471 15.7203 157.471 17.0518C157.471 18.6559 159.246 18.8265 161.328 19.0996C164.264 19.4751 167.848 20.0215 167.849 23.8789C167.849 27.2927 165.084 29.5125 160.851 29.5127C156.617 29.5127 153.954 27.259 153.852 24.1865H157.129C157.197 25.5862 158.495 26.5762 160.851 26.5762C163.308 26.576 164.571 25.5179 164.571 24.1865C164.571 22.582 162.796 22.3766 160.68 22.1035C157.744 21.728 154.193 21.182 154.193 17.3242C154.193 14.0128 156.788 11.7598 160.816 11.7598Z\" fill=\"#003253\"/><path d=\"M172.983 21.0107C172.983 24.6637 174.998 26.5078 178.07 26.5078C181.143 26.5078 183.157 24.6636 183.157 21.0107V12.2031H186.4V21.0107C186.4 26.6096 183.055 29.5117 178.07 29.5117C173.086 29.5117 169.74 26.6437 169.74 21.0107V12.2031H172.983V21.0107Z\" fill=\"#003253\"/><path d=\"M55.4824 25.8594H68.0117V29.0684H52V6.74121H55.4824V25.8594Z\" fill=\"#003253\"/><path d=\"M131.442 29.0684H128.199V12.2031H131.442V29.0684Z\" fill=\"#003253\"/><path d=\"M207.76 11.7598C211.72 11.7598 214.725 14.1496 214.725 19.3047V29.0684H211.481V19.3047C211.481 16.1641 209.809 14.7638 207.453 14.7637C205.166 14.7637 203.458 16.2321 203.458 19.3047V29.0684H200.215V19.3047C200.215 16.2321 198.474 14.7637 196.187 14.7637C193.831 14.7638 192.158 16.164 192.158 19.3047V29.0684H188.915V19.3047C188.915 14.1496 191.92 11.7598 195.88 11.7598C198.474 11.7599 200.659 12.9207 201.819 15.1055C202.98 12.9206 205.131 11.7598 207.76 11.7598Z\" fill=\"#003253\"/><path d=\"M129.804 5C131.101 5 132.057 5.95577 132.058 7.25293C132.058 8.55023 131.101 9.54102 129.804 9.54102C128.507 9.54088 127.551 8.55014 127.551 7.25293C127.551 5.95586 128.507 5.00013 129.804 5Z\" fill=\"#003253\"/></svg>";
+  const PAL = [
+    { a: "#eef3ff", b: "#d9e5ff", m: "#2a4dd1", hex: "e9effd/2a4dd1" },
+    { a: "#ebf6fd", b: "#d3ebfb", m: "#4ba2e3", hex: "e3f2fc/1f7fb8" },
+    { a: "#eaf8f5", b: "#d2efe8", m: "#55b5a6", hex: "e2f4f0/2b8a7c" },
+  ];
+  const PH_SIZE = { hero: [1200, 600, "Titelbild"], feature: [600, 450, "Bild"] };
+  const phKind = (b) => (b.type === "columns" ? "feature" : b.variant === "logo" ? "logo" : "hero");
+  function phUrl(b) {
+    const k = phKind(b);
+    if (k === "logo") return "https://condoo.io/assets/mail/logoipsum.png";
+    const [w, hh, label] = PH_SIZE[k], pal = PAL[(b.props.art || 0) % PAL.length];
+    return `https://placehold.co/${w}x${hh}/${pal.hex}.png?text=${label}&font=montserrat`;
+  }
+  function artSvg(kind, art) {
+    if (kind === "logo") return LOGO_SVG;
+    const [W, H, label] = PH_SIZE[kind], p = PAL[(art || 0) % PAL.length];
+    const sz = `${W} × ${H}`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.a}"/><stop offset="1" stop-color="${p.b}"/></linearGradient></defs>` +
+      `<rect width="${W}" height="${H}" fill="url(#g)"/>` +
+      `<circle cx="${W * 0.8}" cy="${H * 0.26}" r="${H * 0.11}" fill="#ffffff" opacity=".85"/>` +
+      `<path d="M0 ${H * 0.82} L${W * 0.22} ${H * 0.5} L${W * 0.4} ${H * 0.72} L${W * 0.58} ${H * 0.44} L${W} ${H * 0.86} V${H} H0Z" fill="${p.m}" opacity=".22"/>` +
+      `<path d="M0 ${H * 0.92} L${W * 0.3} ${H * 0.66} L${W * 0.52} ${H * 0.84} L${W * 0.74} ${H * 0.62} L${W} ${H * 0.9} V${H} H0Z" fill="${p.m}" opacity=".38"/>` +
+      `<g transform="translate(${W / 2} ${H * 0.4})"><rect x="-${W * 0.19}" y="-${H * 0.1}" width="${W * 0.38}" height="${H * 0.2}" rx="${H * 0.1}" fill="#ffffff" opacity=".82"/>` +
+      `<text x="0" y="${H * 0.012}" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="${H * 0.065}" font-weight="600" fill="${p.m}">${label} · ${sz}</text></g></svg>`;
+  }
+  const artUrl = (kind, art) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(artSvg(kind, art));
+  const DESIGN = () => ({ bg: "#f2f5fa", card: "#ffffff", accent: "#2563eb", text: "#333333", heading: "#152233", muted: "#8a8f98", font: "system", radius: 30, padX: 30, width: 600, btnRadius: 24, top: 40 });
+
+  let n = 0;
+  const nid = () => "b" + Date.now().toString(36) + (n++).toString(36);
+  const B = (type, variant, props = {}) => ({ id: nid(), type, variant: variant || (TYPES[type].variants[0] || [""])[0], props: { ...TYPES[type].def(), ...props } });
+
+  const TEMPLATES = [
+    { id: "welcome", name: "Willkommen", desc: "Begrüßung mit Bild, Text und Button", thumb: ["img", "", "", "", "btn"], make: () => ({ title: "Willkommen", design: DESIGN(), blocks: [
+      B("image", "logo", { alt: "Logo", href: "https://", width: "160", pt: 32, pb: 28 }),
+      B("image", "rounded", { alt: "Titelbild", art: 0, pb: 32 }),
+      B("heading", "h2", { text: "Willkommen bei condooOS, {{contact.first_name}}!" }),
+      B("text", "normal", { html: "Schön, dass Du da bist. Ab heute laufen Marketing, Kontakte, Termine und Automationen an einem Ort zusammen." }),
+      B("text", "normal", { html: "Dein einziger Auftrag für heute: Logge Dich ein, schau Dich kurz um und mach condooOS zu Deinem neuen Zuhause für Dein Business." }),
+      B("button", "filled", { label: "Onboarding öffnen", href: "https://app.condoo.io/quick-start", pt: 8, pb: 12 }),
+      B("text", "normal", { html: "Marco &amp; das condooOS Team", pt: 16, pb: 40 }),
+      B("footer", "plain", { html: "Du erhältst diese E-Mail als Nutzer von condooOS, der All-In-One Plattform für Europa." }),
+    ] }) },
+    { id: "newsletter", name: "Newsletter", desc: "Logo, Titelbild, zwei Artikel in Spalten", thumb: ["img", "", "img", "", "btn"], make: () => ({ title: "Newsletter", design: DESIGN(), blocks: [
+      B("image", "logo", { alt: "Logo", href: "https://", width: "160", pt: 32, pb: 28 }),
+      B("heading", "h1", { text: "Das ist neu in diesem Monat", align: "left" }),
+      B("text", "lead", { html: "Hallo {{contact.first_name}}, hier sind die drei Neuerungen, die Dir ab sofort Zeit sparen." }),
+      B("image", "rounded", { alt: "Titelbild", art: 0, pb: 28 }),
+      B("columns", "left", { art: 1, heading: "Neue Automationen", html: "Vorlagen für die häufigsten Abläufe – mit einem Klick aktiv." }),
+      B("columns", "right", { art: 2, heading: "Schnellere Termine", html: "Buchungsseiten laden jetzt doppelt so schnell und sehen auf dem Handy besser aus." }),
+      B("divider", "solid"),
+      B("button", "outline", { label: "Alle Neuigkeiten lesen", href: "https://condoo.io", pt: 0, pb: 40 }),
+      B("footer", "plain"),
+    ] }) },
+    { id: "offer", name: "Angebot", desc: "Aktion mit Code-Box und großem Button", thumb: ["", "", "img", "box", "btn"], make: () => ({ title: "Angebot", design: DESIGN(), blocks: [
+      B("heading", "h1", { text: "Nur bis Sonntag: 30 % auf alle Jahrespläne", align: "center", pt: 40 }),
+      B("text", "lead", { html: "Sichere Dir jetzt Deinen Vorteil – danach gilt wieder der normale Preis.", align: "center" }),
+      B("image", "rounded", { alt: "Angebot", art: 2, pb: 28 }),
+      B("callout", "tint", { html: "Dein Gutscheincode: <b>AKTION30</b>", align: "center" }),
+      B("spacer", "", { height: 24 }),
+      B("button", "wide", { label: "Jetzt Rabatt sichern", href: "https://", pt: 0, pb: 16 }),
+      B("text", "small", { html: "Gültig bis Sonntag, 23:59 Uhr. Nicht mit anderen Aktionen kombinierbar.", align: "center", pb: 40 }),
+      B("footer", "plain"),
+    ] }) },
+    { id: "plain", name: "Persönliche Mail", desc: "Nur Text – wirkt wie eine echte Nachricht", thumb: ["", "", "", "", ""], make: () => ({ title: "Persönliche Mail", design: { ...DESIGN(), radius: 16 }, blocks: [
+      B("text", "normal", { html: "Hi {{contact.first_name}},", pt: 36 }),
+      B("text", "normal", { html: "ich wollte mich kurz persönlich melden. Hast Du schon eine Minute gefunden, Dich umzusehen?" }),
+      B("text", "normal", { html: "Wenn Du Fragen hast, antworte einfach auf diese Mail – sie landet direkt bei mir." }),
+      B("text", "normal", { html: "Viele Grüße<br />Marco", pb: 36 }),
+      B("footer", "plain"),
+    ] }) },
+  ];
+
+  // ---------- Zustand ----------
+  const KEY = "condoo-mjml-builder-v2";
+  let state = null, sel = null, device = "desktop";
+  let past = [], future = [];
+  const snap = () => JSON.stringify(state);
+  function load() {
+    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.blocks) && s.design) return s; } catch {}
+    return TEMPLATES[0].make();
+  }
+  let saveT;
+  function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, snap()); } catch {} }, 300); }
+  let lastSnap = "";
+  function commit() { const s = snap(); if (s === lastSnap) return; past.push(lastSnap); if (past.length > 80) past.shift(); future = []; lastSnap = s; persist(); syncUndo(); }
+  let typeT;
+  function commitSoon() { clearTimeout(typeT); typeT = setTimeout(commit, 600); persist(); }
+  function undo() { clearTimeout(typeT); commit(); if (!past.length) return; future.push(lastSnap); lastSnap = past.pop(); state = JSON.parse(lastSnap); afterRestore(); }
+  function redo() { if (!future.length) return; past.push(lastSnap); lastSnap = future.pop(); state = JSON.parse(lastSnap); afterRestore(); }
+  function afterRestore() { if (!state.blocks.some((b) => b.id === sel)) sel = null; persist(); renderAll(); syncUndo(); }
+  function syncUndo() { $("b-undo").disabled = !past.length; $("b-redo").disabled = !future.length; }
+
+  const find = (id) => state.blocks.findIndex((b) => b.id === id);
+  const cur = () => state.blocks.find((b) => b.id === sel) || null;
+  const inCard = (b) => b && b.type !== "footer";
+
+  // ---------- Text säubern (nur fett, kursiv, unterstrichen, Links, Umbrüche) ----------
+  const escT = (s) => s.replace(/ /g, " ").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const escA = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  function cleanNode(node) {
+    let out = "";
+    for (const c of node.childNodes) {
+      if (c.nodeType === 3) { out += escT(c.nodeValue); continue; }
+      if (c.nodeType !== 1) continue;
+      const t = c.tagName.toLowerCase(), inner = cleanNode(c);
+      if (t === "br") out += "<br />";
+      else if (t === "b" || t === "strong") out += inner ? `<b>${inner}</b>` : "";
+      else if (t === "i" || t === "em") out += inner ? `<i>${inner}</i>` : "";
+      else if (t === "u") out += inner ? `<u>${inner}</u>` : "";
+      else if (t === "a") out += `<a href="${escA(c.getAttribute("href") || "")}">${inner}</a>`;
+      else if (t === "div" || t === "p") out += (out && !out.endsWith("<br />") ? "<br />" : "") + inner;
+      else out += inner;
+    }
+    return out;
+  }
+  const clean = (el) => cleanNode(el).replace(/(<br \/>)+$/, "").trim();
+  const plain = (el) => el.textContent.replace(/ /g, " ").trim();
+
+  // ---------- Canvas ----------
+  const mail = $("b-mail"), root = $("b-root"), stage = $("b-stage");
+  const drop = h("div", { class: "e-drop" });
+
+  function sectionStyle(b, i) {
+    const d = state.design, blocks = state.blocks;
+    const card = inCard(b);
+    const prev = inCard(blocks[i - 1]), next = inCard(blocks[i + 1]);
+    const r = d.radius;
+    let bg = "transparent";
+    if (card) bg = d.card;
+    if (b.type === "callout") bg = b.variant === "accent" ? d.accent : tint(d.accent);
+    const radius = card ? `${prev ? 0 : r}px ${prev ? 0 : r}px ${next ? 0 : r}px ${next ? 0 : r}px` : "0";
+    const p = b.props;
+    const pad = b.type === "spacer" ? "0" : `${p.pt || 0}px ${d.padX}px ${p.pb || 0}px ${d.padX}px`;
+    return { bg, radius, pad };
+  }
+  function tint(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return "#eef2fd";
+    const v = parseInt(m[1], 16), mix = (c) => Math.round(c + (255 - c) * 0.88);
+    return "#" + [v >> 16, (v >> 8) & 255, v & 255].map(mix).map((c) => c.toString(16).padStart(2, "0")).join("");
+  }
+  function imgEl(b, height, style = "") {
+    const p = b.props, src = p.src, alt = p.alt;
+    if (p.ph) return h("img", { src: artUrl(phKind(b), p.art), alt: alt || "", style: `display:block;width:100%;height:auto;${style}` });
+    const ph = () => {
+      let host = "";
+      try { host = src ? new URL(src).hostname + "/…/" + src.split("/").pop().slice(0, 40) : ""; } catch { host = src; }
+      return h("div", { class: "e-ph", style: `height:${height}px;${style}` }, svg(ICON.image), src ? "Bild aus Deinem Link" : "Bild-URL rechts einfügen", src ? h("small", {}, host) : null);
+    };
+    if (!src) return ph();
+    const im = h("img", { src, alt: alt || "", style: `display:block;width:100%;height:auto;${style}` });
+    im.addEventListener("error", () => im.replaceWith(ph()));
+    return im;
+  }
+  function editable(field, html, ph, isPlain) {
+    const el = h("div", { contenteditable: "true", "data-field": field, "data-ph": ph, spellcheck: "true" });
+    if (isPlain) el.textContent = html; else el.innerHTML = html;
+    return el;
+  }
+
+  function renderBlock(b, i) {
+    const d = state.design, p = b.props, F = FONTS[d.font].css;
+    const s = sectionStyle(b, i);
+    const wrap = h("div", { class: "e-block" + (b.id === sel ? " sel" : ""), "data-id": b.id, style: `background:${s.bg};border-radius:${s.radius};padding:${s.pad};font-family:${F}` });
+    let body;
+    if (b.type === "heading") {
+      const size = HEAD_SIZE[b.variant] || 24;
+      body = editable("text", p.text, "Überschrift …", true);
+      body.style.cssText = `font-size:${size}px;line-height:${Math.round(size * 1.25)}px;font-weight:700;color:${d.heading};text-align:${p.align};letter-spacing:-.01em`;
+    } else if (b.type === "text" || b.type === "callout" || b.type === "footer") {
+      let [fs, lh, col] = TEXT_STYLE[b.variant] || TEXT_STYLE.normal;
+      let color = col === "muted" ? d.muted : d.text, align = p.align || "left";
+      if (b.type === "footer") { fs = 12; lh = 18; color = d.muted; align = "center"; }
+      if (b.type === "callout") { fs = 16; lh = 26; color = b.variant === "accent" ? "#ffffff" : d.heading; }
+      body = editable("html", p.html, "Text …");
+      body.style.cssText = `font-size:${fs}px;line-height:${lh}px;color:${color};text-align:${align}`;
+      body.querySelectorAll("a").forEach((a) => (a.style.color = b.type === "callout" && b.variant === "accent" ? "#ffffff" : d.accent));
+    } else if (b.type === "image") {
+      const logo = b.variant === "logo", w = logo ? Number(p.width) || 180 : Number(p.width) || 0;
+      const rad = b.variant === "rounded" ? 14 : 0;
+      const box = h("div", { style: `width:${w ? w + "px" : "100%"};max-width:100%;margin:${p.align === "center" ? "0 auto" : p.align === "right" ? "0 0 0 auto" : "0"}` });
+      box.append(imgEl(b, logo ? 60 : 220, `border-radius:${rad}px`));
+      body = box;
+    } else if (b.type === "button") {
+      const wide = b.variant === "wide", outline = b.variant === "outline";
+      const a = h("span", { class: "e-btn", style: `font:600 16px/20px ${F};padding:${outline ? "12px 30px" : "14px 32px"};border-radius:${d.btnRadius}px;background:${outline ? "transparent" : d.accent};color:${outline ? d.accent : "#fff"};border:${outline ? "2px solid " + d.accent : "0"};${wide ? "display:block;text-align:center" : ""}` });
+      a.append(editable("label", p.label, "Button-Text", true));
+      a.firstChild.style.display = "inline";
+      body = h("div", { style: `text-align:${p.align}` }, a);
+    } else if (b.type === "columns") {
+      const img = h("div", {}, imgEl(b, 150, "border-radius:12px"));
+      const hd = editable("heading", p.heading, "Überschrift …", true);
+      hd.style.cssText = `font-size:19px;line-height:25px;font-weight:700;color:${d.heading};margin-bottom:8px`;
+      const tx = editable("html", p.html, "Text …");
+      tx.style.cssText = `font-size:15px;line-height:24px;color:${d.text}`;
+      tx.querySelectorAll("a").forEach((a) => (a.style.color = d.accent));
+      const txt = h("div", {}, hd, tx);
+      body = h("div", { class: "e-cols" }, ...(b.variant === "right" ? [txt, img] : [img, txt]));
+    } else if (b.type === "divider") {
+      body = h("div", { style: `border-top:${p.thickness}px ${b.variant === "dotted" ? "dotted" : "solid"} ${p.color}` });
+    } else if (b.type === "spacer") {
+      body = h("div", { style: `height:${p.height}px` });
+    }
+    const tools = h("div", { class: "e-tools" },
+      h("span", { draggable: "true", title: "Ziehen zum Verschieben", "data-grip": b.id }, svg(ICON.grip)),
+      h("button", { type: "button", title: "Nach oben", "aria-label": "Nach oben", onclick: (e) => { e.stopPropagation(); move(b.id, -1); } }, svg(ICON.up)),
+      h("button", { type: "button", title: "Nach unten", "aria-label": "Nach unten", onclick: (e) => { e.stopPropagation(); move(b.id, 1); } }, svg(ICON.down)),
+      h("button", { type: "button", title: "Duplizieren", "aria-label": "Duplizieren", onclick: (e) => { e.stopPropagation(); dup(b.id); } }, svg(ICON.copy)),
+      h("button", { type: "button", title: "Löschen", "aria-label": "Löschen", onclick: (e) => { e.stopPropagation(); del(b.id); } }, svg(ICON.trash)));
+    wrap.append(h("div", { class: "e-label" }, TYPES[b.type].label), tools, body);
+    return wrap;
+  }
+
+  function renderCanvas() {
+    const d = state.design;
+    root.style.background = d.bg;
+    mail.className = "e-mail" + (device === "mobile" ? " mobile" : "");
+    mail.style.width = (device === "mobile" ? 375 : d.width) + "px";
+    mail.style.paddingTop = d.top + "px";
+    mail.replaceChildren();
+    if (!state.blocks.length) {
+      mail.append(h("div", { class: "e-empty" }, h("b", {}, "Deine Mail ist noch leer"), "Zieh Blöcke von links hierher oder wähle eine Vorlage."));
+    } else state.blocks.forEach((b, i) => mail.append(renderBlock(b, i)));
+    mail.append(drop);
+  }
+
+  // Bearbeiten direkt im Canvas
+  mail.addEventListener("input", (e) => {
+    const ed = e.target.closest("[data-field]"); if (!ed) return;
+    const b = state.blocks.find((x) => x.id === ed.closest(".e-block").dataset.id); if (!b) return;
+    const f = ed.dataset.field;
+    b.props[f] = ["text", "label", "heading"].includes(f) ? plain(ed) : clean(ed);
+    commitSoon();
+  });
+  mail.addEventListener("paste", (e) => {
+    if (!e.target.closest("[data-field]")) return;
+    e.preventDefault();
+    document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain"));
+  });
+  mail.addEventListener("keydown", (e) => {
+    const ed = e.target.closest("[data-field]");
+    if (ed && e.key === "Enter" && ["text", "label", "heading"].includes(ed.dataset.field)) { e.preventDefault(); ed.blur(); }
+  });
+  mail.addEventListener("click", (e) => {
+    const bl = e.target.closest(".e-block");
+    if (bl && bl.dataset.id !== sel) select(bl.dataset.id, !e.target.closest("[data-field]"));
+  });
+  root.addEventListener("click", (e) => { if (e.target === root || e.target === mail) select(null); });
+  mail.addEventListener("focusout", (e) => { if (e.target.closest("[data-field]")) { clearTimeout(typeT); commit(); } });
+
+  // Markierung merken (für Fett/Link/Platzhalter aus dem rechten Bereich)
+  let savedRange = null;
+  document.addEventListener("selectionchange", () => {
+    const s = document.getSelection();
+    if (s.rangeCount && s.anchorNode && mail.contains(s.anchorNode) && s.anchorNode.parentElement?.closest("[data-field]")) savedRange = s.getRangeAt(0).cloneRange();
+  });
+  function restoreRange() {
+    if (!savedRange) return null;
+    const ed = savedRange.startContainer.parentElement?.closest("[data-field]") || (savedRange.startContainer.closest && savedRange.startContainer.closest("[data-field]"));
+    if (!ed || !document.contains(ed)) return null;
+    ed.focus();
+    const s = document.getSelection(); s.removeAllRanges(); s.addRange(savedRange);
+    return ed;
+  }
+  function fmt(cmd, val) {
+    const ed = restoreRange();
+    if (!ed) { toast("Markiere zuerst Text in der Mail."); return; }
+    document.execCommand(cmd, false, val);
+    ed.dispatchEvent(new Event("input", { bubbles: true }));
+    commit(); renderCanvasKeep();
+  }
+  function renderCanvasKeep() { /* Inhalt bleibt im DOM – nur Links einfärben */ mail.querySelectorAll(".e-block a").forEach((a) => (a.style.color = a.style.color || state.design.accent)); }
+
+  // ---------- Aktionen ----------
+  function select(id, blurEditor) {
+    sel = id;
+    mail.querySelectorAll(".e-block").forEach((el) => el.classList.toggle("sel", el.dataset.id === id));
+    if (blurEditor && document.activeElement?.closest?.("[data-field]")) document.activeElement.blur();
+    renderProps();
+  }
+  function insert(type, index) {
+    const b = B(type);
+    const i = index == null ? (sel ? find(sel) + 1 : (() => { const f = state.blocks.findIndex((x) => x.type === "footer"); return f === -1 ? state.blocks.length : f; })()) : index;
+    state.blocks.splice(i, 0, b);
+    sel = b.id; commit(); renderAll();
+    const el = mail.querySelector(`[data-id="${b.id}"]`); el?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function move(id, dir) {
+    const i = find(id), j = i + dir; if (i < 0 || j < 0 || j >= state.blocks.length) return;
+    const [b] = state.blocks.splice(i, 1); state.blocks.splice(j, 0, b); commit(); renderAll();
+  }
+  function moveTo(id, index) {
+    const i = find(id); if (i < 0) return;
+    const [b] = state.blocks.splice(i, 1); state.blocks.splice(index > i ? index - 1 : index, 0, b); sel = id; commit(); renderAll();
+  }
+  function dup(id) {
+    const i = find(id); if (i < 0) return;
+    const c = JSON.parse(JSON.stringify(state.blocks[i])); c.id = nid(); state.blocks.splice(i + 1, 0, c); sel = c.id; commit(); renderAll();
+  }
+  function del(id) {
+    const i = find(id); if (i < 0) return;
+    state.blocks.splice(i, 1); sel = state.blocks[i]?.id || state.blocks[i - 1]?.id || null; commit(); renderAll();
+    toast("Block gelöscht.", true);
+  }
+  function setProp(k, v, rerender = true) { const b = cur(); if (!b) return; b.props[k] = v; commitSoon(); if (rerender) renderCanvas(); }
+  function setVariant(v) { const b = cur(); if (!b) return; b.variant = v; commit(); renderAll(); }
+  function setDesign(k, v) { state.design[k] = v; commitSoon(); renderCanvas(); }
+
+  // ---------- Ziehen & Ablegen ----------
+  let dragging = null;
+  function dropIndex(y) {
+    const els = [...mail.querySelectorAll(".e-block")];
+    for (let i = 0; i < els.length; i++) { const r = els[i].getBoundingClientRect(); if (y < r.top + r.height / 2) return i; }
+    return els.length;
+  }
+  function showDrop(i) {
+    const els = [...mail.querySelectorAll(".e-block")];
+    if (!els.length) { mail.classList.add("drag-over"); drop.style.display = "none"; return; }
+    const mr = mail.getBoundingClientRect();
+    const y = i < els.length ? els[i].getBoundingClientRect().top - mr.top - 2 : els[els.length - 1].getBoundingClientRect().bottom - mr.top - 2;
+    drop.style.top = y + "px"; drop.style.display = "block";
+  }
+  function hideDrop() { drop.style.display = "none"; mail.classList.remove("drag-over"); }
+  mail.addEventListener("dragstart", (e) => {
+    const g = e.target.closest?.("[data-grip]"); if (!g) return;
+    dragging = { move: g.dataset.grip };
+    e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", "move:" + g.dataset.grip);
+    const bl = g.closest(".e-block"); if (bl) e.dataTransfer.setDragImage(bl, 40, 20);
+  });
+  stage.addEventListener("dragover", (e) => { if (!dragging) return; e.preventDefault(); e.dataTransfer.dropEffect = dragging.move ? "move" : "copy"; showDrop(dropIndex(e.clientY)); });
+  stage.addEventListener("dragleave", (e) => { if (!stage.contains(e.relatedTarget)) hideDrop(); });
+  stage.addEventListener("drop", (e) => {
+    if (!dragging) return; e.preventDefault();
+    const i = dropIndex(e.clientY); hideDrop();
+    if (dragging.move) moveTo(dragging.move, i); else if (dragging.type) insert(dragging.type, i);
+    dragging = null;
+  });
+  document.addEventListener("dragend", () => { dragging = null; hideDrop(); });
+
+  // ---------- Linke Leiste ----------
+  function renderLib() {
+    const lib = $("b-lib"); lib.replaceChildren();
+    for (const [type, t] of Object.entries(TYPES)) {
+      const it = h("div", { class: "lib-item", draggable: "true", role: "button", tabindex: "0", title: t.label + " hinzufügen" }, svg(ICON[type]), t.label);
+      it.addEventListener("dragstart", (e) => { dragging = { type }; e.dataTransfer.effectAllowed = "copy"; e.dataTransfer.setData("text/plain", "new:" + type); });
+      it.addEventListener("click", () => insert(type));
+      it.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); insert(type); } });
+      lib.append(it);
+    }
+    const tl = $("b-tpls"); tl.replaceChildren();
+    for (const t of TEMPLATES) {
+      const th = h("div", { class: "tpl-thumb" }, ...t.thumb.map((k) => h("i", { class: k === "img" ? "img" : k === "btn" ? "btn" : "", style: k === "box" ? "height:8px;background:var(--brand-soft)" : "" })));
+      tl.append(h("button", { type: "button", class: "tpl", onclick: () => applyTemplate(t) }, th, h("div", {}, h("b", {}, t.name), h("span", {}, t.desc))));
+    }
+  }
+  function applyTemplate(t) {
+    state = t.make(); sel = null; $("b-title").value = state.title; commit(); renderAll();
+    toast(`Vorlage „${t.name}“ geladen.`, true);
+  }
+  function sideTab(which) {
+    for (const k of ["blocks", "tpl", "design"]) { $("bt-" + k).setAttribute("aria-selected", String(k === which)); $("bp-" + k).hidden = k !== which; }
+    if (which === "design") renderDesign();
+  }
+
+  // ---------- Formular-Helfer ----------
+  const field = (label, input, id) => h("div", { class: "f" }, h("label", { for: id }, label), input);
+  function txt(label, val, on, opts = {}) {
+    const id = "f-" + Math.random().toString(36).slice(2, 8);
+    const inp = h("input", { id, type: opts.type || "text", value: val ?? "", placeholder: opts.ph || "", autocomplete: "off" });
+    inp.addEventListener("input", () => on(inp.value));
+    inp.addEventListener("change", () => commit());
+    return field(label, inp, id);
+  }
+  function color(label, val, on) {
+    const id = "f-" + Math.random().toString(36).slice(2, 8);
+    const c = h("input", { type: "color", value: /^#[0-9a-f]{6}$/i.test(val) ? val : "#000000", "aria-label": label });
+    const t = h("input", { id, type: "text", value: val, spellcheck: "false" });
+    c.addEventListener("input", () => { t.value = c.value; on(c.value); });
+    t.addEventListener("input", () => { if (/^#[0-9a-f]{6}$/i.test(t.value)) { c.value = t.value; on(t.value); } });
+    c.addEventListener("change", () => commit());
+    return field(label, h("div", { class: "color-f" }, c, t), id);
+  }
+  function range(label, val, min, max, on, unit = "px") {
+    const id = "f-" + Math.random().toString(36).slice(2, 8);
+    const v = h("span", { class: "range-val" }, val + unit);
+    const r = h("input", { id, type: "range", min, max, value: val });
+    r.addEventListener("input", () => { v.textContent = r.value + unit; on(Number(r.value)); });
+    r.addEventListener("change", () => commit());
+    return h("div", { class: "f" }, h("div", { style: "display:flex;justify-content:space-between" }, h("label", { for: id, class: "f-label" }, label), v), r);
+  }
+  function seg(label, opts, val, on) {
+    const box = h("div", { class: "seg3", role: "group", "aria-label": label });
+    for (const [k, l] of opts) box.append(h("button", { type: "button", "aria-pressed": String(k === val), onclick: () => { on(k); box.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(opts[i][0] === k))); } }, l));
+    return h("div", { class: "f" }, h("span", { class: "f-label" }, label), box);
+  }
+  const ALIGN = [["left", "Links"], ["center", "Mitte"], ["right", "Rechts"]];
+
+  // ---------- Rechte Leiste ----------
+  const props = $("b-props");
+  function renderProps() {
+    props.replaceChildren();
+    const b = cur();
+    if (!b) {
+      props.append(h("div", { class: "props-empty" }, h("div", { class: "empty-icon" }, svg(ICON.pointer)), h("b", { style: "color:var(--ink);font-size:15px" }, "Block auswählen"), "Klick einen Block in der Mail an, um Inhalt, Variante und Abstände anzupassen. Texte bearbeitest Du direkt in der Mail."));
+      return;
+    }
+    const t = TYPES[b.type], p = b.props;
+    props.append(h("div", { class: "props-head" }, h("h2", {}, t.label), h("span", { class: "props-type" }, "Block")));
+    if (t.variants.length > 1) {
+      const chips = h("div", { class: "chips" }, ...t.variants.map(([k, l]) => h("button", { type: "button", "aria-pressed": String(b.variant === k), onclick: () => setVariant(k) }, l)));
+      props.append(h("div", { class: "f" }, h("span", { class: "f-label" }, "Variante"), chips));
+    }
+    const textLike = ["text", "callout", "footer", "columns"].includes(b.type);
+    if (textLike || b.type === "heading") {
+      const tools = h("div", { class: "fmt" });
+      const mk = (label, title, fn, style = "") => { const x = h("button", { type: "button", title, style }, label); x.addEventListener("mousedown", (e) => e.preventDefault()); x.addEventListener("click", fn); return x; };
+      if (textLike) {
+        tools.append(mk("B", "Fett", () => fmt("bold"), "font-weight:800"), mk("I", "Kursiv", () => fmt("italic"), "font-style:italic"), mk("U", "Unterstrichen", () => fmt("underline"), "text-decoration:underline"));
+      }
+      const ph = h("select", { "aria-label": "Platzhalter einfügen", style: "border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:500 12.5px var(--sans);padding:0 8px;height:32px" }, h("option", { value: "" }, "+ Platzhalter"), ...PLACEHOLDERS.map(([v, l]) => h("option", { value: v }, l)));
+      ph.addEventListener("change", () => { const v = ph.value; ph.value = ""; if (!v) return; const ed = restoreRange(); if (!ed) { toast("Klick zuerst an die Stelle im Text, wo der Platzhalter hin soll."); return; } document.execCommand("insertText", false, v); ed.dispatchEvent(new Event("input", { bubbles: true })); commit(); });
+      tools.append(ph);
+      props.append(h("div", { class: "f" }, h("span", { class: "f-label" }, "Text formatieren"), tools));
+      if (textLike) {
+        const id = "f-link";
+        const li = h("input", { id, type: "url", placeholder: "https://…", autocomplete: "off" });
+        const set = h("button", { type: "button", class: "btn small", style: "flex:none" }, "Verlinken");
+        set.addEventListener("mousedown", (e) => e.preventDefault());
+        set.addEventListener("click", () => { const u = li.value.trim(); if (!u) return; fmt("createLink", u); li.value = ""; });
+        const un = h("button", { type: "button", class: "link-btn", style: "align-self:flex-start;font-size:12.5px" }, "Link entfernen");
+        un.addEventListener("mousedown", (e) => e.preventDefault());
+        un.addEventListener("click", () => fmt("unlink"));
+        props.append(h("div", { class: "f" }, h("label", { for: id }, "Markierten Text verlinken"), h("div", { style: "display:flex;gap:6px" }, li, set), un));
+      }
+      props.append(h("p", { class: "note" }, "Text direkt in der Mail anklicken und tippen. Zum Formatieren erst ein Wort markieren."));
+    }
+    if (b.type === "heading" || b.type === "text" || b.type === "callout") props.append(seg("Ausrichtung", ALIGN, p.align, (v) => setProp("align", v)));
+    if (b.type === "image" || b.type === "columns") {
+      props.append(txt("Bild-URL", p.src, (v) => { const u = v.trim(); b.props.ph = !u; setProp("src", u); }, { type: "url", ph: p.ph ? "Platzhalter aktiv – eigene URL einfügen" : "https://…/bild.png" }));
+      if (p.ph && b.type !== "image" || (p.ph && b.variant !== "logo")) props.append(h("div", { class: "f" }, h("span", { class: "f-label" }, "Platzhalter-Farbe"), h("div", { class: "chips" }, ...["Blau", "Himmel", "Türkis"].map((l, k) => h("button", { type: "button", "aria-pressed": String((p.art || 0) === k), onclick: () => { b.props.art = k; commit(); renderAll(); } }, l)))));
+      if (!p.ph) props.append(h("button", { type: "button", class: "link-btn", style: "align-self:flex-start;font-size:12.5px", onclick: () => { b.props.ph = true; b.props.src = ""; commit(); renderAll(); } }, "Wieder Platzhalter verwenden"));
+      props.append(h("p", { class: "note" }, "Lade das Bild z. B. in die Medien-Bibliothek Deines Builders und füge hier den Link ein. In dieser Vorschau werden fremde Bilder blockiert – in der Mail erscheinen sie normal."));
+      props.append(txt("Alternativtext", p.alt, (v) => setProp("alt", v, false)));
+      props.append(txt("Link beim Klick (optional)", p.href, (v) => setProp("href", v.trim(), false), { type: "url", ph: "https://" }));
+    }
+    if (b.type === "image") {
+      props.append(range(b.variant === "logo" ? "Breite des Logos" : "Breite (0 = volle Breite)", Number(p.width) || (b.variant === "logo" ? 180 : 0), b.variant === "logo" ? 60 : 0, state.design.width - state.design.padX * 2, (v) => setProp("width", v ? String(v) : "")));
+      props.append(seg("Ausrichtung", ALIGN, p.align, (v) => setProp("align", v)));
+    }
+    if (b.type === "button") {
+      props.append(txt("Button-Text", p.label, (v) => { setProp("label", v, false); const el = mail.querySelector(`[data-id="${b.id}"] [data-field="label"]`); if (el) el.textContent = v; }));
+      props.append(txt("Link", p.href, (v) => setProp("href", v.trim(), false), { type: "url", ph: "https://" }));
+      if (b.variant !== "wide") props.append(seg("Ausrichtung", ALIGN, p.align, (v) => setProp("align", v)));
+    }
+    if (b.type === "divider") {
+      props.append(color("Farbe", p.color, (v) => setProp("color", v)));
+      props.append(range("Stärke", p.thickness, 1, 6, (v) => setProp("thickness", v)));
+    }
+    if (b.type === "spacer") props.append(range("Höhe", p.height, 8, 120, (v) => setProp("height", v)));
+    if (b.type !== "spacer") {
+      props.append(h("div", { class: "props-sep" }));
+      props.append(range("Abstand oben", p.pt || 0, 0, 80, (v) => setProp("pt", v)));
+      props.append(range("Abstand unten", p.pb || 0, 0, 80, (v) => setProp("pb", v)));
+    }
+    props.append(h("div", { class: "props-sep" }));
+    const act = (icon, label, fn, cls = "") => h("button", { type: "button", class: "icon-btn " + cls, title: label, "aria-label": label, onclick: fn }, svg(icon));
+    props.append(h("div", { class: "props-actions" }, act(ICON.up, "Nach oben", () => move(b.id, -1)), act(ICON.down, "Nach unten", () => move(b.id, 1)), act(ICON.copy, "Duplizieren", () => dup(b.id)), act(ICON.trash, "Löschen", () => del(b.id), "danger")));
+  }
+
+  function renderDesign() {
+    const box = $("bp-design"); box.replaceChildren();
+    const d = state.design;
+    box.append(
+      color("Hintergrund der Mail", d.bg, (v) => setDesign("bg", v)),
+      color("Inhaltsfläche", d.card, (v) => setDesign("card", v)),
+      color("Akzentfarbe (Buttons, Links)", d.accent, (v) => setDesign("accent", v)),
+      color("Überschriften", d.heading, (v) => setDesign("heading", v)),
+      color("Fließtext", d.text, (v) => setDesign("text", v)),
+      color("Kleiner Text & Footer", d.muted, (v) => setDesign("muted", v)),
+    );
+    const id = "f-font";
+    const s = h("select", { id }, ...Object.entries(FONTS).map(([k, f]) => h("option", { value: k, selected: k === d.font, style: `font-family:${f.css}` }, f.label)));
+    s.addEventListener("change", () => { setDesign("font", s.value); commit(); });
+    box.append(field("Schrift", s, id));
+    box.append(range("Ecken-Rundung", d.radius, 0, 40, (v) => setDesign("radius", v)));
+    box.append(range("Button-Rundung", d.btnRadius, 0, 30, (v) => setDesign("btnRadius", v)));
+    box.append(range("Innenabstand seitlich", d.padX, 12, 56, (v) => setDesign("padX", v)));
+    box.append(range("Abstand oben", d.top, 0, 80, (v) => setDesign("top", v)));
+    box.append(seg("Breite", [["560", "560"], ["600", "600"], ["640", "640"]], String(d.width), (v) => setDesign("width", Number(v))));
+    box.append(h("button", { type: "button", class: "link-btn", style: "align-self:flex-start", onclick: () => { state.design = { ...DESIGN() }; commit(); renderAll(); } }, "condooOS-Standard wiederherstellen"));
+  }
+
+  function renderAll() { renderCanvas(); renderProps(); if (!$("bp-design").hidden) renderDesign(); }
+
+  // ---------- MJML erzeugen (Builder-kompatibel) ----------
+  const linkify = (html, color) => html.replace(/<a href="([^"]*)">/g, `<a href="$1" target="_blank" style="color:${color}; text-decoration:underline;">`);
+  function toMjml() {
+    const d = state.design, F = FONTS[d.font].css, out = [];
+    const A = (o) => Object.entries(o).filter(([, v]) => v !== "" && v != null).map(([k, v]) => `${k}="${escA(v)}"`).join(" ");
+    const sec = (b, i, inner, extra = {}) => {
+      const s = sectionStyle(b, i);
+      const attrs = { "background-color": s.bg === "transparent" ? "" : s.bg, "border-radius": inCard(b) && s.radius !== "0px 0px 0px 0px" ? s.radius : "", padding: s.pad === "0" ? "0" : s.pad, ...extra };
+      out.push(`    <!-- ${TYPES[b.type].label} -->`, `    <mj-section ${A(attrs)}>`, ...inner.map((l) => "      " + l), "    </mj-section>", "");
+    };
+    const col = (lines, extra = {}) => [`<mj-column ${A({ padding: "0", ...extra })}>`, ...lines.map((l) => "  " + l), "</mj-column>"];
+    const text = (html, o) => `<mj-text ${A({ "font-family": F, padding: "0", ...o })}>${html}</mj-text>`;
+    const img = (b, o = {}) => `<mj-image ${A({ src: b.props.ph ? phUrl(b) : b.props.src, alt: b.props.alt, href: b.props.href === "https://" ? "" : b.props.href, padding: "0", ...o })} />`;
+
+    out.push("<mjml>", "  <mj-head>", `    <mj-title>${escT($("b-title").value || "E-Mail")}</mj-title>`, "  </mj-head>", "", `  <mj-body background-color="${escA(d.bg)}" width="${d.width}px">`, "");
+    if (d.top > 0) out.push("    <!-- Abstand oben -->", '    <mj-section padding="0">', '      <mj-column padding="0">', `        <mj-spacer height="${d.top}px" />`, "      </mj-column>", "    </mj-section>", "");
+    state.blocks.forEach((b, i) => {
+      const p = b.props;
+      if (b.type === "heading") {
+        const size = HEAD_SIZE[b.variant] || 24;
+        sec(b, i, col([text(escT(p.text), { "font-size": size + "px", "line-height": Math.round(size * 1.25) + "px", "font-weight": "700", color: d.heading, align: p.align })]));
+      } else if (b.type === "text") {
+        const [fs, lh, c] = TEXT_STYLE[b.variant] || TEXT_STYLE.normal;
+        sec(b, i, col([text(linkify(p.html, d.accent), { "font-size": fs + "px", "line-height": lh + "px", color: c === "muted" ? d.muted : d.text, align: p.align })]));
+      } else if (b.type === "callout") {
+        const acc = b.variant === "accent";
+        sec(b, i, col([text(linkify(p.html, acc ? "#ffffff" : d.accent), { "font-size": "16px", "line-height": "26px", color: acc ? "#ffffff" : d.heading, align: p.align })]));
+      } else if (b.type === "footer") {
+        sec(b, i, col([text(linkify(p.html, d.muted), { "font-size": "12px", "line-height": "18px", color: d.muted, align: "center" })]));
+      } else if (b.type === "image") {
+        const logo = b.variant === "logo", w = logo ? Number(p.width) || 180 : Number(p.width) || 0;
+        sec(b, i, col([img(b, { width: w ? w + "px" : "", align: p.align, "border-radius": b.variant === "rounded" ? "14px" : "" })]));
+      } else if (b.type === "button") {
+        const o = b.variant === "outline", wide = b.variant === "wide";
+        sec(b, i, col([`<mj-button ${A({ href: p.href, "font-family": F, "font-size": "16px", "font-weight": "600", "line-height": "20px", "background-color": o ? d.card : d.accent, color: o ? d.accent : "#ffffff", border: o ? `2px solid ${d.accent}` : "", "border-radius": d.btnRadius + "px", "inner-padding": o ? "12px 30px" : "14px 32px", padding: "0", align: wide ? "center" : p.align, width: wide ? "100%" : "" })}>${escT(p.label)}</mj-button>`]));
+      } else if (b.type === "columns") {
+        const pic = col([img(b, { "border-radius": "12px" })], { width: "50%", padding: b.variant === "right" ? "0 0 0 12px" : "0 12px 0 0", "vertical-align": "middle" });
+        const words = col([text(escT(p.heading), { "font-size": "19px", "line-height": "25px", "font-weight": "700", color: d.heading, padding: "0 0 8px 0" }), text(linkify(p.html, d.accent), { "font-size": "15px", "line-height": "24px", color: d.text })], { width: "50%", padding: b.variant === "right" ? "0 12px 0 0" : "0 0 0 12px", "vertical-align": "middle" });
+        sec(b, i, b.variant === "right" ? [...words, ...pic] : [...pic, ...words]);
+      } else if (b.type === "divider") {
+        sec(b, i, col([`<mj-divider ${A({ "border-color": p.color, "border-width": p.thickness + "px", "border-style": b.variant === "dotted" ? "dotted" : "solid", padding: "0" })} />`]));
+      } else if (b.type === "spacer") {
+        sec(b, i, col([`<mj-spacer height="${p.height}px" />`]));
+      }
+    });
+    out.push("  </mj-body>", "</mjml>");
+    return out.join("\n");
+  }
+  function warnings() {
+    const w = [];
+    const ph = state.blocks.filter((b) => (b.type === "image" || b.type === "columns") && b.props.ph).length;
+    if (ph) w.push(`${ph} Platzhalter-Bild${ph > 1 ? "er" : ""} – vor dem Versand ersetzen`);
+    const noSrc = state.blocks.filter((b) => (b.type === "image" || b.type === "columns") && !b.props.ph && !b.props.src).length;
+    if (noSrc) w.push(`${noSrc} Bild${noSrc > 1 ? "er" : ""} ohne URL`);
+    const badBtn = state.blocks.filter((b) => b.type === "button" && (!b.props.href || b.props.href === "https://")).length;
+    if (badBtn) w.push(`${badBtn} Button${badBtn > 1 ? "s" : ""} ohne Link.`);
+    return w;
+  }
+
+  // ---------- Export-Dialog ----------
+  let mTab = "code";
+  function writeFrame(frame, html) {
+    const safe = (html || "").replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<head([^>]*)>/i, '<head$1><base target="_blank">');
+    try { const doc = frame.contentDocument; doc.open(); doc.write(safe); doc.close(); } catch { frame.srcdoc = safe; }
+  }
+  function openModal() {
+    const code = toMjml();
+    $("bm-code").value = code;
+    $("bm-count").textContent = `${new Intl.NumberFormat("de-DE").format(code.length)} Zeichen`;
+    const box = $("bm-checks"); box.replaceChildren();
+    const r = window.condooTools ? window.condooTools.compile(code) : { html: "", errors: null };
+    const row = h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;align-items:center" });
+    if (r.errors === null) row.append(h("span", { class: "badge warn" }, "Validator nicht geladen"));
+    else if (!r.errors.length) row.append(h("span", { class: "badge ok" }, "✓ Gültiges MJML · Builder-fertig"));
+    else row.append(h("span", { class: "badge bad" }, r.errors.length + " Fehler"));
+    for (const w of warnings()) row.append(h("span", { class: "badge warn" }, w));
+    box.append(row);
+    if (r.errors && r.errors.length) box.append(h("ul", { class: "errlist" }, ...r.errors.slice(0, 8).map((e) => h("li", {}, e.formattedMessage || e.message))));
+    $("bm-frame")._html = r.html;
+    $("b-modal").hidden = false;
+    mTabSet(mTab);
+    $("bm-close").focus();
+  }
+  function mTabSet(t) {
+    mTab = t;
+    $("bm-tab-code").setAttribute("aria-selected", String(t === "code"));
+    $("bm-tab-prev").setAttribute("aria-selected", String(t === "prev"));
+    $("bm-code").hidden = t !== "code"; $("bm-preview").hidden = t !== "prev";
+    if (t === "prev") writeFrame($("bm-frame"), $("bm-frame")._html);
+  }
+  async function copyText(text, btn) {
+    const old = btn.textContent;
+    try { await navigator.clipboard.writeText(text); btn.textContent = "Kopiert ✓"; }
+    catch { openModal(); mTabSet("code"); $("bm-code").focus(); $("bm-code").select(); btn.textContent = "Markiert – ⌘C"; }
+    setTimeout(() => (btn.textContent = old), 2000);
+  }
+  $("bm-save").hidden = false;
+
+  // ---------- Toast ----------
+  let toastT;
+  function toast(msg, withUndo) {
+    $("b-toast-text").textContent = msg; $("b-toast-undo").hidden = !withUndo; $("b-toast").hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => ($("b-toast").hidden = true), 4000);
+  }
+
+  // ---------- Verkabelung ----------
+  $("bt-blocks").onclick = () => sideTab("blocks");
+  $("bt-tpl").onclick = () => sideTab("tpl");
+  $("bt-design").onclick = () => sideTab("design");
+  $("b-undo").onclick = undo; $("b-redo").onclick = redo;
+  $("b-toast-undo").onclick = () => { undo(); $("b-toast").hidden = true; };
+  $("b-dev-desktop").onclick = () => { device = "desktop"; $("b-dev-desktop").setAttribute("aria-selected", "true"); $("b-dev-mobile").setAttribute("aria-selected", "false"); renderCanvas(); };
+  $("b-dev-mobile").onclick = () => { device = "mobile"; $("b-dev-mobile").setAttribute("aria-selected", "true"); $("b-dev-desktop").setAttribute("aria-selected", "false"); renderCanvas(); };
+  $("b-new").onclick = () => { state = { title: "Neue E-Mail", design: { ...state.design }, blocks: [B("footer", "plain")] }; sel = null; $("b-title").value = state.title; commit(); renderAll(); sideTab("blocks"); toast("Neue, leere Mail angelegt.", true); };
+  $("b-title").addEventListener("input", () => { state.title = $("b-title").value; commitSoon(); });
+  $("b-export").onclick = openModal;
+  $("b-copy").onclick = () => copyText(toMjml(), $("b-copy"));
+  $("bm-copy").onclick = () => copyText($("bm-code").value, $("bm-copy"));
+  $("bm-save").onclick = () => { const name = ($("b-title").value || "email").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-").replace(/^-|-$/g, "") || "email"; const url = URL.createObjectURL(new Blob([$("bm-code").value], { type: "text/plain;charset=utf-8" })); const a = document.createElement("a"); a.href = url; a.download = name + ".mjml"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
+  $("bm-close").onclick = () => ($("b-modal").hidden = true);
+  $("bm-tab-code").onclick = () => mTabSet("code");
+  $("bm-tab-prev").onclick = () => mTabSet("prev");
+  $("b-modal").addEventListener("click", (e) => { if (e.target === $("b-modal")) $("b-modal").hidden = true; });
+  document.addEventListener("keydown", (e) => {
+    if ($("view-builder").hidden) return;
+    if (e.key === "Escape" && !$("b-modal").hidden) { $("b-modal").hidden = true; return; }
+    const inField = e.target.closest?.("input,textarea,select,[contenteditable]");
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z" && !inField) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    if ((e.key === "Delete" || e.key === "Backspace") && sel && !inField && $("b-modal").hidden) { e.preventDefault(); del(sel); }
+  });
+
+  // Start
+  state = load(); lastSnap = snap(); $("b-title").value = state.title || "Neue E-Mail";
+  renderLib(); renderAll(); syncUndo();
+})();
+</script>
+<script>
+// Nur innerhalb von condooOS (iframe) nutzbar – Rückfall für Browser ohne Sec-Fetch-Dest
+if (window.top === window.self && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace("index.php?gesperrt");
+</script>
+</body>
+</html>
